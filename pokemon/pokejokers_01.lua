@@ -181,7 +181,7 @@ local mega_venusaur = {
   ptype = "Grass",
   atlas = "Megas",
   gen = 1,
-  blueprint_compat = false,
+  blueprint_compat = true,
   calculate = function(self, card, context)
     if context.individual and context.cardarea == G.hand and not context.end_of_round
         and context.other_card:get_id() == G.GAME.current_round.bulb1card.id then
@@ -378,7 +378,7 @@ local mega_charizard_y = {
   ptype = "Fire",
   atlas = "Megas",
   gen = 1,
-  blueprint_compat = false,
+  blueprint_compat = true,
   calculate = function(self, card, context)
     if context.discard and context.other_card.seal and context.other_card.seal == "Red" then
       G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
