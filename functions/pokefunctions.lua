@@ -754,7 +754,10 @@ pokermon.add_mega_evolution_tooltip = function(center, info_queue)
 end
 
 pokermon.add_joker_tooltips = function(self, info_queue, card)
-  if not card then card = self:create_fake_card() end
+  if not card then
+    if self.create_fake_card then card = self:create_fake_card()
+    else return end
+  end
 
   pokermon.add_energy_tooltip(info_queue, card)
   pokermon.add_mega_evolution_tooltip(self, info_queue)
