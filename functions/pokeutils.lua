@@ -641,7 +641,7 @@ end
 SMODS.PokerHandPart:take_ownership('_straight',
   {
     func = function(hand)
-      local min = 5
+      local min = math.min(5, SMODS.four_fingers('straight'))
       local _5 = nil
       local _4 = nil
       local _3 = nil
@@ -664,7 +664,6 @@ SMODS.PokerHandPart:take_ownership('_straight',
           
           min = math.max(2, min)
       end
-      min = math.min(min, SMODS.four_fingers('straight'))
       return get_straight(hand, min, SMODS.shortcut(), SMODS.wrap_around_straight())
     end
   },
