@@ -39,6 +39,12 @@ local sylveon={
                 local edition = poll_edition('aura', nil, true, true)
                 copy:set_edition(edition, true)
                 copy:start_materialize()
+                if context.blueprint_card then
+                    context.blueprint_card:juice_up()
+                else
+                    card:juice_up()
+                end
+                SMODS.calculate_context({ playing_card_added = true, cards = { copy } })
                 save_run()
                 return true
             end
