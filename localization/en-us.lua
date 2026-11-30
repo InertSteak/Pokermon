@@ -4208,6 +4208,23 @@ return {
                     "give {X:mult,C:white}X#1#{} Mult when scored",
                 } 
             },
+            j_poke_barboach = {
+              name = "Barboach",
+              text = {
+                "{C:purple}+#2# Foresight",
+                "{C:inactive,s:0.8}(Evolves after {C:attention,s:0.8}#1#{C:inactive,s:0.8} rounds)",
+              }
+            },
+            j_poke_whiscash = {
+              name = "Whiscash",
+              text = {
+                "{C:purple}+#1# Foresight",
+                "{C:attention}Volatile Left{}",
+                "When you use a discard,",
+                "shuffle your deck",
+                "before drawing"
+              }
+            },
             j_poke_corphish = {
                 name = "Corphish",
                 text = {
@@ -8175,6 +8192,7 @@ return {
             poke_teeter_dance_ex = "Teeter Dance!",
             poke_wish_ex = "Wish!",
             poke_crush_claw_ex = "Crush Claw!",
+            poke_fissure_ex = "Fissure!",
             
             poke_attack_forme = "Attack",
             poke_defense_forme = "Defense",

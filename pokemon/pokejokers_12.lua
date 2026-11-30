@@ -321,7 +321,65 @@ local solrock={
   attributes = {"xmult", "suit", "hearts", "chance"},
 }
 -- Barboach 339
+local barboach={
+  name = "barboach",
+  pos = {x = 0, y = 0},
+  config = {extra = {rounds = 4, scry = 4}},
+  loc_vars = function(self, info_queue, center)
+    return {vars = {center.ability.extra.rounds, center.ability.extra.scry}}
+  end,
+  rarity = 2,
+  cost = 5,
+  gen = 3,
+  stage = "Basic",
+  ptype = "Water",
+  atlas = "Pokedex3",
+  perishable_compat = true,
+  blueprint_compat = true,
+  eternal_compat = true,
+  calculate = function(self, card, context)
+    return pokermon.level_evo(self, card, context, "j_poke_whiscash")
+  end,
+  add_to_deck = function(self, card, from_debuff)
+    G.GAME.poke_scry_amount = (G.GAME.poke_scry_amount or 0) + card.ability.extra.scry
+  end,
+  remove_from_deck = function(self, card, from_debuff)
+    G.GAME.poke_scry_amount = math.max(0,(G.GAME.poke_scry_amount or 0) - card.ability.extra.scry)
+  end,
+}
 -- Whiscash 340
+local whiscash={
+  name = "whiscash",
+  pos = {x = 0, y = 0},
+  config = {extra = {scry = 5, volatile = 'left'}},
+  loc_vars = function(self, info_queue, center)
+    if pokermon_config.detailed_tooltips then
+      info_queue[#info_queue+1] = {set = 'Other', key = 'poke_volatile_'..center.ability.extra.volatile}
+    end
+    return {vars = {center.ability.extra.scry}}
+  end,
+  rarity = "poke_safari",
+  cost = 7,
+  gen = 3,
+  stage = "One",
+  ptype = "Water",
+  atlas = "Pokedex3",
+  perishable_compat = true,
+  blueprint_compat = false,
+  eternal_compat = true,
+  calculate = function(self, card, context)
+    if context.pre_discard and pokermon.volatile_active(self, card, card.ability.extra.volatile) and not context.blueprint then
+      SMODS.calculate_effect({message = localize('poke_fissure_ex')}, card)
+      G.deck:shuffle('whiscash')
+    end
+  end,
+  add_to_deck = function(self, card, from_debuff)
+    G.GAME.poke_scry_amount = (G.GAME.poke_scry_amount or 0) + card.ability.extra.scry
+  end,
+  remove_from_deck = function(self, card, from_debuff)
+    G.GAME.poke_scry_amount = math.max(0,(G.GAME.poke_scry_amount or 0) - card.ability.extra.scry)
+  end,
+}
 -- Corphish 341
 local corphish={
   name = "corphish",
@@ -1483,6 +1541,6 @@ local wynaut={
   attributes = {"baby", "tarot", "generation", "round_evo"},
 }
 return {name = "Pokemon Jokers 331-360", 
-        list = {cacnea, cacturne, swablu, altaria, zangoose, seviper, lunatone, solrock, corphish, crawdaunt, baltoy, claydol, lileep, cradily, anorith, armaldo, 
-                feebas, milotic, kecleon, shuppet, banette, duskull, dusclops, tropius, chimecho, absol, wynaut},
+        list = {cacnea, cacturne, swablu, altaria, zangoose, seviper, lunatone, solrock, barboach, whiscash, corphish, crawdaunt, baltoy, claydol, 
+                lileep, cradily, anorith, armaldo, feebas, milotic, kecleon, shuppet, banette, duskull, dusclops, tropius, chimecho, absol, wynaut},
 }

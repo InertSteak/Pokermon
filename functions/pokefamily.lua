@@ -88,6 +88,7 @@ local default_family_list = {
   { "trapinch", "vibrava", "flygon"},
   { "cacnea", "cacturne"},
   { "swablu", "altaria"},
+  { "barboach", "whiscash"},
   {"corphish", "crawdaunt"},
   { "feebas", "milotic" },
   { "snorunt", "glalie", "froslass" },
