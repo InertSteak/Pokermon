@@ -326,6 +326,9 @@ local barboach={
   pos = {x = 0, y = 0},
   config = {extra = {rounds = 4, scry = 4}},
   loc_vars = function(self, info_queue, center)
+    if pokermon_config.detailed_tooltips then
+      info_queue[#info_queue + 1] = {set = 'Other', key = 'scry_cards'}
+    end
     return {vars = {center.ability.extra.rounds, center.ability.extra.scry}}
   end,
   rarity = 2,
@@ -355,6 +358,7 @@ local whiscash={
   loc_vars = function(self, info_queue, center)
     if pokermon_config.detailed_tooltips then
       info_queue[#info_queue+1] = {set = 'Other', key = 'poke_volatile_'..center.ability.extra.volatile}
+      info_queue[#info_queue + 1] = {set = 'Other', key = 'scry_cards'}
     end
     return {vars = {center.ability.extra.scry}}
   end,
