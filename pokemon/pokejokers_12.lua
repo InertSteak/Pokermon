@@ -372,7 +372,7 @@ local whiscash={
   blueprint_compat = false,
   eternal_compat = true,
   calculate = function(self, card, context)
-    if context.pre_discard and pokermon.volatile_active(self, card, card.ability.extra.volatile) and not context.blueprint then
+    if context.pre_discard and pokermon.volatile_active(self, card, card.ability.extra.volatile) and not context.blueprint and not context.hook then
       SMODS.calculate_effect({message = localize('poke_fissure_ex')}, card)
       G.deck:shuffle('whiscash')
     end
