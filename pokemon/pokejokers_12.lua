@@ -1157,7 +1157,7 @@ local kecleon = {
 local shuppet={
   name = "shuppet",
   pos = {x = 0, y = 0},
-  config = {extra = {mult = 0,mult_mod = 3,}, evo_rqmt = 18},
+  config = {extra = {mult = 0,mult_mod = 3,}, evo_rqmt = 15},
   loc_vars = function(self, info_queue, center)
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod, self.config.evo_rqmt}}
   end,
@@ -1194,7 +1194,7 @@ local shuppet={
 local banette={
   name = "banette",
   pos = {x = 0, y = 0},
-  config = {extra = {mult = 0,mult_mod = 3, card_limit = 1, hand_minus = 1}, evo_rqmt = 15},
+  config = {extra = {mult = 0,mult_mod = 5, card_limit = 1, hand_minus = 1}, evo_rqmt = 15},
   loc_vars = function(self, info_queue, center)
     return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod, center.ability.extra.card_limit, center.ability.extra.hand_minus}}
   end,

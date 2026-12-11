@@ -1142,16 +1142,13 @@ jd_def["j_poke_qwilfish"] = {
 --	Scizor
 jd_def["j_poke_scizor"] = { 
     text = {
-        { text = "+",  colour = G.C.CHIPS },
-        { ref_table = "card.ability.extra", ref_value = "scizor_chips", retrigger_type = "mult",  colour = G.C.CHIPS  },
-        {text = " "},
         { text = "+",  colour = G.C.MULT },
         { ref_table = "card.ability.extra", ref_value = "mult", retrigger_type = "mult",  colour = G.C.MULT  },
         {text = " "},
         {
             border_nodes = {
                 { text = "X", colour = G.C.WHITE  },
-                { ref_table = "card.ability.extra", ref_value = "scizor_Xmult", colour = G.C.WHITE }
+                { ref_table = "card.ability.extra", ref_value = "Xmult", colour = G.C.WHITE }
             },
         },
     },

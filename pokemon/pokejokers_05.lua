@@ -105,15 +105,10 @@ local mrmime={
 local scyther={
   name = "scyther", 
   pos = {x = 5, y = 9},
-  config = {extra = {mult = 0, mult_mod = 4}},
+  config = {extra = {mult = 0, mult_mod = 4, num = 1, dem = 2}},
   loc_vars = function(self, info_queue, center)
-    if pokermon_config.detailed_tooltips then
-      info_queue[#info_queue+1] = G.P_CENTERS.e_foil
-      info_queue[#info_queue+1] = G.P_CENTERS.e_holo
-      info_queue[#info_queue+1] = G.P_CENTERS.e_polychrome
-      info_queue[#info_queue+1] = G.P_CENTERS.c_poke_hardstone
-    end
-    return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod}}
+    local num, dem = SMODS.get_probability_vars(center, center.ability.extra.num, center.ability.extra.dem, 'scyther')
+    return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod, num, dem}}
   end,
   rarity = 2, 
   cost = 6, 
@@ -140,18 +135,24 @@ local scyther={
       if my_pos and G.jokers.cards[my_pos+1] and not card.getting_sliced and not G.jokers.cards[my_pos+1].ability.eternal and not G.jokers.cards[my_pos+1].getting_sliced then
         local sliced_card = G.jokers.cards[my_pos + 1]
         sliced_card.getting_sliced = true
-        if (sliced_card.config.center.rarity ~= 1) and (sliced_card.config.center.rarity ~= 2) and not card.edition then
-          local edition = poll_edition('wheel_of_fortune', nil, true, true)
-          card:set_edition(edition, true)
+        
+        local scale_mult = 1
+        if SMODS.pseudorandom_probability(card, 'scyther', card.ability.extra.num, card.ability.extra.dem, 'scyther') then
+          scale_mult = 2
+          
         end
 
         G.GAME.joker_buffer = G.GAME.joker_buffer - 1
         G.E_MANAGER:add_event(Event({
           func = function()
             G.GAME.joker_buffer = 0
+            if scale_mult > 1 then
+              card_eval_status_text(card, 'extra', nil, nil, nil, {message = localize('poke_crit_ex'), colour = G.C.RED})
+            end
             SMODS.scale_card(card, {
               ref_value = 'mult',
               scalar_value = 'mult_mod',
+              scalar_factor = scale_mult,
               no_message = true,
             })
             card:juice_up(0.8, 0.8)
@@ -162,7 +163,7 @@ local scyther={
         }))
 
         return {
-          message = localize { type = 'variable', key = 'a_mult', vars = { card.ability.extra.mult } },
+          message = localize { type = 'variable', key = 'a_mult', vars = { card.ability.extra.mult_mod * scale_mult } },
           colour = G.C.RED,
           no_juice = true
         }

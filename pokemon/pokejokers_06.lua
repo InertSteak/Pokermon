@@ -749,10 +749,9 @@ local ledian={
 local spinarak={
   name = "spinarak",
   pos = {x = 5, y = 1},
-  config = {extra = {chips = 40, chips2 = 90, num = 1, dem = 3,rounds = 4,}},
+  config = {extra = {chips = 80, rounds = 4,}},
   loc_vars = function(self, info_queue, center)
-    local num, dem = SMODS.get_probability_vars(center, center.ability.extra.num, center.ability.extra.dem, 'spinarak')
-    return {vars = {center.ability.extra.chips, num, dem, center.ability.extra.rounds, center.ability.extra.chips2}}
+    return {vars = {center.ability.extra.chips, center.ability.extra.rounds}}
   end,
   rarity = 1,
   cost = 4,
@@ -764,31 +763,33 @@ local spinarak={
   blueprint_compat = true,
   eternal_compat = true,
   calculate = function(self, card, context)
-    if context.cardarea == G.jokers and context.scoring_hand then
-      if context.joker_main then
-        local chips = card.ability.extra.chips
-        if SMODS.pseudorandom_probability(card, 'spinarak', card.ability.extra.num, card.ability.extra.dem, 'spinarak') then
-          chips = card.ability.extra.chips2
+    if context.joker_main then
+      local all_under_eight = true
+      
+      for i = 1, #context.scoring_hand do
+        if SMODS.has_no_rank(context.scoring_hand[i]) or context.scoring_hand[i].base.id > 8 then
+          all_under_eight = nil
+          break
         end
+      end
+      
+      if all_under_eight then
         return {
-          message = localize{type = 'variable', key = 'a_chips', vars = {chips}}, 
-          colour = G.C.CHIPS,
-          chip_mod = chips
+          chips = card.ability.extra.chips
         }
       end
     end
     return pokermon.level_evo(self, card, context, "j_poke_ariados")
   end,
-  attributes = {"chips", "chance", "round_evo"},
+  attributes = {"chips", "rank", "round_evo"},
 }
 -- Ariados 168
 local ariados={
   name = "ariados",
   pos = {x = 6, y = 1},
-  config = {extra = {chips = 60, chips2 = 135, num = 1, dem = 3}},
+  config = {extra = {chips = 120}},
   loc_vars = function(self, info_queue, center)
-    local num, dem = SMODS.get_probability_vars(center, center.ability.extra.num, center.ability.extra.dem, 'ariados')
-    return {vars = {center.ability.extra.chips, num, dem, center.ability.extra.chips2}}
+    return {vars = {center.ability.extra.chips}}
   end,
   rarity = "poke_safari",
   cost = 5,
@@ -800,21 +801,24 @@ local ariados={
   blueprint_compat = true,
   eternal_compat = true,
   calculate = function(self, card, context)
-    if context.cardarea == G.jokers and context.scoring_hand then
-      if context.joker_main then
-        local chips = card.ability.extra.chips
-        if SMODS.pseudorandom_probability(card, 'ariados', card.ability.extra.num, card.ability.extra.dem, 'ariados') then
-          chips = card.ability.extra.chips2
+    if context.joker_main then
+      local all_under_eight = true
+      
+      for i = 1, #context.scoring_hand do
+        if SMODS.has_no_rank(context.scoring_hand[i]) or context.scoring_hand[i].base.id > 8 then
+          all_under_eight = nil
+          break
         end
+      end
+      
+      if all_under_eight then
         return {
-          message = localize{type = 'variable', key = 'a_chips', vars = {chips}}, 
-          colour = G.C.CHIPS,
-          chip_mod = chips
+          chips = card.ability.extra.chips
         }
       end
     end
   end,
-  attributes = {"chips", "chance", "round_evo"},
+  attributes = {"chips", "rank"},
 }
 -- Crobat 169
 local crobat={

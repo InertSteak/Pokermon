@@ -49,26 +49,10 @@ local qwilfish = {
 local scizor={
   name = "scizor", 
   pos = {x = 0, y = 6},
-  config = {extra = {mult = 0, scizor_chips = 0, scizor_Xmult = 1, mult_mod = 4}},
+  config = {extra = {mult = 0, mult_mod = 4, Xmult = 1, Xmult_multi = 1.4, num = 1, dem = 4}},
   loc_vars = function(self, info_queue, center)
-    if pokermon_config.detailed_tooltips then
-      info_queue[#info_queue+1] = G.P_CENTERS.e_foil
-      info_queue[#info_queue+1] = G.P_CENTERS.e_holo
-      info_queue[#info_queue+1] = G.P_CENTERS.e_polychrome
-    end
-    local emult = 0 
-    local echips = 0 
-    local eXmult = 1
-    if center.edition and center.edition.holo then
-      emult = center.edition.mult or 0
-    end
-    if center.edition and center.edition.foil then
-      echips = center.edition.chips or 0
-    end
-    if center.edition and center.edition.polychrome then
-     eXmult = center.edition.x_mult or 1
-    end
-    return {vars = {center.ability.extra.mult + emult, center.ability.extra.scizor_chips + echips, center.ability.extra.scizor_Xmult * eXmult, center.ability.extra.mult_mod}}
+    local num, dem = SMODS.get_probability_vars(center, center.ability.extra.num, center.ability.extra.dem, 'scizor')
+    return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod, center.ability.extra.Xmult, center.ability.extra.Xmult_multi, num, dem}}
   end,
   rarity = "poke_safari", 
   cost = 10, 
@@ -78,7 +62,7 @@ local scizor={
   gen = 2,
   perishable_compat = false,
   blueprint_compat = true,
-  poke_custom_values_to_keep = {"mult", "scizor_chips", "scizor_Xmult", "mult_mod"},
+  poke_custom_values_to_keep = {"mult", "mult_mod", "Xmult", "Xmult_multi"},
   calculate = function(self, card, context)
     if context.ending_shop then
       card.ability.extra.selected = false
@@ -94,52 +78,41 @@ local scizor={
       if my_pos and G.jokers.cards[my_pos+1] and not card.getting_sliced and not G.jokers.cards[my_pos+1].ability.eternal and not G.jokers.cards[my_pos+1].getting_sliced then 
         local sliced_card = G.jokers.cards[my_pos + 1]
         sliced_card.getting_sliced = true
-        if (sliced_card.config.center.rarity ~= 1 and sliced_card.config.center.rarity ~= 2) then
-          if card.edition then
-            if card.edition.chips then
-              SMODS.scale_card(card, {
-                ref_value = 'scizor_chips',
-                scalar_table = card.edition,
-                scalar_value = 'chips',
-                no_message = true,
-              })
-            end
-            if card.edition.mult then
-              SMODS.scale_card(card, {
-                ref_value = 'mult',
-                scalar_table = card.edition,
-                scalar_value = 'mult',
-                no_message = true,
-              })
-            end
-            if card.edition.x_mult then
-              SMODS.scale_card(card, {
-                ref_value = 'scizor_Xmult',
-                scalar_table = card.edition,
-                scalar_value = 'x_mult',
-                operation = 'X',
-                no_message = true,
-              })
-            end
-          end
-          local edition = nil
-          if sliced_card.edition and (sliced_card.edition.foil or sliced_card.edition.holo or sliced_card.edition.polychrome) then
-            edition = sliced_card.edition
-          else
-            edition = poll_edition('wheel_of_fortune', nil, true, true)
-          end
-          card:set_edition(edition, true)
+        
+        
+        if SMODS.pseudorandom_probability(card, 'scizor', card.ability.extra.num, card.ability.extra.dem, 'scizor') then
+          SMODS.scale_card(card, {
+            ref_value = 'Xmult',
+            scalar_value = 'Xmult_multi',
+            operation = 'X',
+            scaling_message = {
+             message = localize('poke_crit_ex'),
+             colour = G.C.RED
+            }
+          })
         end
 
         G.GAME.joker_buffer = G.GAME.joker_buffer - 1
         G.E_MANAGER:add_event(Event({
           func = function()
             G.GAME.joker_buffer = 0
-            SMODS.scale_card(card, {
-              ref_value = 'mult',
-              scalar_value = 'mult_mod',
-              no_message = true,
-            })
+            if SMODS.pseudorandom_probability(card, 'scizor', card.ability.extra.num, card.ability.extra.dem, 'scizor') then
+              SMODS.scale_card(card, {
+                ref_value = 'Xmult',
+                scalar_value = 'Xmult_multi',
+                operation = 'X',
+                scaling_message = {
+                 message = localize('poke_crit_ex'),
+                 colour = G.C.RED
+                }
+              })
+            else
+              SMODS.scale_card(card, {
+                ref_value = 'mult',
+                scalar_value = 'mult_mod',
+                no_message = true,
+              })
+            end
             card:juice_up(0.8, 0.8)
             sliced_card:start_dissolve({ HEX("57ecab") }, nil, 1.6)
             play_sound('slice1', 0.96 + math.random() * 0.08)
@@ -158,8 +131,7 @@ local scizor={
       return {
         message = localize("poke_x_scissor_ex"),
         mult = card.ability.extra.mult,
-        chips = card.ability.extra.scizor_chips,
-        xmult = card.ability.extra.scizor_Xmult,
+        xmult = card.ability.extra.Xmult,
       }
     end
   end,

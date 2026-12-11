@@ -2038,9 +2038,7 @@ return {
                     "When Blind is selected, destroy Joker",
                     "to the right to gain {C:mult}+#2#{} Mult",
                     "{br:3}ERROR - CONTACT STEAK",
-                    "If that Joker wasn't {C:blue}Common{} or",
-                    "{C:green}Uncommon{}, replaces own {C:attention}edition{} with",
-                    "{C:dark_edition}Foil{}, {C:dark_edition}Holographic{}, or {C:dark_edition}Polychrome{}",
+                    "{C:green}#3# in #4#{} chance to gain {C:attention}double",
                     "{C:inactive}(Currently {C:mult}+#1#{C:inactive} Mult)",
                     "{C:inactive,s:0.8}(Evolves with a {C:poke_metal,s:0.8}Metal{C:inactive,s:0.8} sticker or {C:attention,s:0.8}Hard Stone{C:inactive,s:0.8})",
                 } 
@@ -2535,16 +2533,18 @@ return {
             j_poke_spinarak = {
                 name = "Spinarak",
                 text = {
-                  "{C:chips}+#1#{} Chips",
-                  "{C:green}#2# in #3#{} for {C:chips}+#5#{} Chips instead",
-                  "{C:inactive,s:0.8}(Evolves after {C:attention,s:0.8}#4#{C:inactive,s:0.8} rounds)",
+                  "{C:chips}+#1#{} Chips if all cards",
+                  "in {C:attention}poker hand{} have",
+                  "{C:attention}rank 8{} or lower",
+                  "{C:inactive,s:0.8}(Evolves after {C:attention,s:0.8}#2#{C:inactive,s:0.8} rounds)",
                 }
             },
             j_poke_ariados = {
               name = "Ariados",
               text = {
-                "{C:chips}+#1#{} Chips",
-                "{C:green}#2# in #3#{} for {C:chips}+#4#{} Chips instead",
+                  "{C:chips}+#1#{} Chips if all cards",
+                  "in {C:attention}poker hand{} have",
+                  "{C:attention}rank 8{} or lower",
               }
             },
             j_poke_crobat = {
@@ -2989,14 +2989,11 @@ return {
                 name = 'Scizor',
                 text = {
                     "When {C:attention}Blind{} is selected, destroy Joker",
-                    "to the right to gain {C:mult}+#4#{} Mult",
+                    "to the right to gain {C:mult}+#2#{} Mult",
                     "{br:3}ERROR - CONTACT STEAK",
-                    "If that Joker wasn't {C:blue}Common{} or",
-                    "{C:green}Uncommon{}, replaces own {C:attention}edition{} with",
-                    "{C:dark_edition}Foil{}, {C:dark_edition}Holographic{}, or {C:dark_edition}Polychrome{} and adds",
-                    "previous {C:attention}edition's{} scoring ability to self",
-                    "{C:inactive,s:0.8}(Matches destroyed Joker's edition if able){}",
-                    "{C:inactive}(Currently {C:chips}+#2#{} {C:inactive}Chips, {C:mult}+#1#{} {C:inactive}Mult, {X:mult,C:white}X#3#{} {C:inactive}Mult)"
+                    "{C:green}#5# in #6#{} chance to {C:attention}multiply{} this",
+                    "Joker's {X:mult,C:white}X{} Mult by {X:mult,C:white}X#4#{} instead",
+                    "{C:inactive}(Currently {C:mult}+#1#{} {C:inactive}Mult, {X:mult,C:white}X#3#{} {C:inactive}Mult)"
                 } 
             },
             j_poke_mega_scizor = {
@@ -6020,10 +6017,10 @@ return {
                 text = {
                     "When {C:attention}Blind{} is selected, destroy",
                     "Joker to the right to gain {C:mult}+#2#{} Mult",
+                    "and add a {C:attention}Stone{} card to deck",
                     "{br:3}ERROR - CONTACT STEAK",
-                    "If that Joker wasn't {C:blue}Common{},",
-                    "add a {C:attention}Stone{} card to deck with",
-                    "{C:dark_edition}Foil{}, {C:dark_edition}Holographic{}, or {C:dark_edition}Polychrome{}",
+                    "{C:green}#3# in #4#{} chance for {C:attention}Stone{}",
+                    "card to be {C:dark_edition}Polychrome{}",
                     "{C:inactive}(Currently {C:mult}+#1#{C:inactive} Mult)",
                 } 
             },
@@ -8091,6 +8088,7 @@ return {
             poke_dragon_ex = "Dragon!",
             poke_energized_ex = "Energized!",
             poke_round_plus_ex = "Round Passed!",
+            poke_crit_ex = "Critical Hit!",
             poke_unlimited_energy = "Infinity",
             poke_reroll_plural = "Rerolls",
             poke_reroll_singular = "Reroll",

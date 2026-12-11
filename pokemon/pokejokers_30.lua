@@ -315,15 +315,14 @@ local wyrdeer={
 local kleavor={
   name = "kleavor", 
   pos = {x = 1, y = 8},
-  config = {extra = {mult = 0, mult_mod = 4}},
+  config = {extra = {mult = 0, mult_mod = 6, num = 1, dem = 3}},
   loc_vars = function(self, info_queue, center)
     if pokermon_config.detailed_tooltips then
-      info_queue[#info_queue+1] = G.P_CENTERS.e_foil
-      info_queue[#info_queue+1] = G.P_CENTERS.e_holo
       info_queue[#info_queue+1] = G.P_CENTERS.e_polychrome
       info_queue[#info_queue+1] = G.P_CENTERS.m_stone
     end
-    return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod}}
+    local num, dem = SMODS.get_probability_vars(center, center.ability.extra.num, center.ability.extra.dem, 'kleavor')
+    return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod, num, dem}}
   end,
   rarity = "poke_safari", 
   cost = 8,
@@ -348,21 +347,24 @@ local kleavor={
       if my_pos and G.jokers.cards[my_pos+1] and not card.getting_sliced and not G.jokers.cards[my_pos+1].ability.eternal and not G.jokers.cards[my_pos+1].getting_sliced then
         local sliced_card = G.jokers.cards[my_pos+1]
         sliced_card.getting_sliced = true
-
-        if (sliced_card.config.center.rarity ~= 1) then
-          SMODS.add_card {
-            set = 'Enhanced',
-            key = 'm_stone',
-            area = G.deck,
-            edition = poll_edition('aura', nil, true, true),
-            key_append = 'kleavor',
-          }
-        end
+        
+        local stone_added = SMODS.add_card {
+                              set = 'Enhanced',
+                              key = 'm_stone',
+                              area = G.deck,
+                              no_edition = true,
+                              key_append = 'kleavor',
+                            }
 
         G.GAME.joker_buffer = G.GAME.joker_buffer - 1
         G.E_MANAGER:add_event(Event({
           func = function()
             G.GAME.joker_buffer = 0
+            if SMODS.pseudorandom_probability(card, 'kleavor', card.ability.extra.num, card.ability.extra.dem, 'kleavor') then
+              card_eval_status_text(card, 'extra', nil, nil, nil, {message = localize('poke_crit_ex'), colour = G.C.RED})
+              local edition = {polychrome = true}
+              stone_added:set_edition(edition, true)
+            end
             SMODS.scale_card(card, {
               ref_value = 'mult',
               scalar_value = 'mult_mod',
