@@ -84,8 +84,114 @@ jd_def["j_poke_kricketune"] = {
 }
 
 --	Shinx
+jd_def["j_poke_shinx"] = {
+  text = {
+    { text = "+", colour = G.C.MULT },
+    { ref_table = "card.joker_display_values", ref_value = "mult", colour = G.C.MULT },
+  },
+  reminder_text = {
+    { text = "(" },
+    { ref_table = "card.joker_display_values", ref_value = "localized_text", colour = lighten(G.C.SUITS["Diamonds"], 0.35) },
+    { text = ")" }
+  },
+  calc_function = function(card)
+    local count = 0
+    if G.play and G.poke_scry_view then
+      local text, _, scoring_hand = JokerDisplay.evaluate_hand()
+      if text ~= 'Unknown' then
+        for _, scoring_card in pairs(scoring_hand) do
+          if scoring_card:is_suit("Diamonds") then
+            count = count + (JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand) * #G.poke_scry_view.cards)
+          end
+        end
+      end
+    end
+    card.joker_display_values.mult = count * card.ability.extra.mult_mod
+    card.joker_display_values.localized_text = localize("Diamonds", 'suits_plural')
+    end
+}
+
 --	Luxio
+jd_def["j_poke_luxio"] = {
+  text = {
+    { text = "+", colour = G.C.MULT },
+    { ref_table = "card.joker_display_values", ref_value = "mult", colour = G.C.MULT },
+  },
+  reminder_text = {
+    { text = "(" },
+    { ref_table = "card.joker_display_values", ref_value = "localized_text", colour = lighten(G.C.SUITS["Diamonds"], 0.35) },
+    { text = ")" }
+  },
+  calc_function = function(card)
+    local count = 0
+    if G.play and G.poke_scry_view then
+      local text, _, scoring_hand = JokerDisplay.evaluate_hand()
+      if text ~= 'Unknown' then
+        for _, scoring_card in pairs(scoring_hand) do
+          if scoring_card:is_suit("Diamonds") then
+            count = count + (JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand) * #G.poke_scry_view.cards)
+          end
+        end
+      end
+    end
+    card.joker_display_values.mult = count * card.ability.extra.mult_mod
+    card.joker_display_values.localized_text = localize("Diamonds", 'suits_plural')
+    end
+}
+
 --	Luxray
+jd_def["j_poke_luxray"] = {
+  text = {
+    {
+      border_nodes = {
+        { text = "+", colour = G.C.MULT },
+        { ref_table = "card.joker_display_values", ref_value = "mult", colour = G.C.MULT },
+      },
+      border_colour = G.C.CLEAR,
+    },
+  },
+  reminder_text = {
+    { text = "(" },
+    { ref_table = "card.joker_display_values", ref_value = "localized_text", colour = lighten(G.C.SUITS["Diamonds"], 0.35) },
+    { text = ")" }
+  },
+  calc_function = function(card)
+    local count = 0
+    if G.play and G.poke_scry_view and next(G.poke_scry_view.cards) then
+      local text, _, scoring_hand = JokerDisplay.evaluate_hand()
+      local scry_flush = next(get_flush(G.poke_scry_view.cards))
+      if text ~= 'Unknown' then
+        for _, scoring_card in pairs(scoring_hand) do
+          if scoring_card:is_suit("Diamonds") then
+            if scry_flush then
+              card.joker_display_values.scry_flush = true
+              count = count + (JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand))
+            else
+              card.joker_display_values.scry_flush = false
+              count = count + (JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand) * #G.poke_scry_view.cards)
+            end
+          end
+        end
+      end
+    else
+      card.joker_display_values.scry_flush = false
+    end
+    card.joker_display_values.Xmult = card.ability.extra.Xmult_multi ^ count
+    card.joker_display_values.mult = count * card.ability.extra.mult_mod
+    card.joker_display_values.localized_text = localize("Diamonds", 'suits_plural')
+  end,
+  style_function = function(card, text, reminder_text, extra)
+    if text and text.children[1] and text.children[1].children[1] and G.poke_scry_view then
+      text.children[1].config.colour = card.joker_display_values.scry_flush and G.C.XMULT or G.C.CLEAR
+      text.children[1].children[1].config.text = card.joker_display_values.scry_flush and "X" or "+"
+      text.children[1].children[2].config.ref_value = card.joker_display_values.scry_flush and "Xmult" or "mult"
+      text.children[1].children[1].config.colour = card.joker_display_values.scry_flush and G.C.WHITE or G.C.MULT
+      text.children[1].children[2].config.colour = card.joker_display_values.scry_flush and G.C.WHITE or G.C.MULT
+      return false
+    end
+  end,
+}
+
 --	Budew
 jd_def["j_poke_budew"] = {
     text = {
