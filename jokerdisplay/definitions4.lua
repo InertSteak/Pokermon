@@ -28,7 +28,7 @@ jd_def["j_poke_kricketot"] = {
     if #hand == 4 then
       for k, v in pairs(SMODS.Suits) do
         for x, y in pairs(hand) do
-          if y:is_suit(v.key) then
+          if not (y.facing == 'back') and y:is_suit(v.key) then
             suits = suits + 1
             break
           end
@@ -66,7 +66,7 @@ jd_def["j_poke_kricketune"] = {
     if #hand == 4 then
       for k, v in pairs(SMODS.Suits) do
         for x, y in pairs(hand) do
-          if y:is_suit(v.key) then
+          if not (y.facing == 'back') and y:is_suit(v.key) then
             suits = suits + 1
             break
           end
