@@ -241,15 +241,13 @@ local tangrowth={
     if context.individual and context.cardarea == G.play and not context.other_card.debuff and not context.end_of_round and
        SMODS.has_enhancement(context.other_card, 'm_wild') then
         if SMODS.pseudorandom_probability(card, 'tangrowth', card.ability.extra.num, card.ability.extra.dem, 'tangrowth') then
-          G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.money_mod
+          local earned = pokermon.ease_poke_dollars(card, "tangrowth", card.ability.extra.money_mod, true)
+          G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + earned
           G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)}))
           return {
-            message = localize("poke_tangela_bonus"),
-            colour = G.C.BLACK,
             mult = card.ability.extra.mult,
             chips = card.ability.extra.chips,
-            dollars = pokermon.ease_poke_dollars(card, "tangrowth", card.ability.extra.money_mod, true),
-            remove_default_message = true,
+            dollars = earned,
           }
         else
           local scoring_bonuses = {"Mult", "Chips", "Money"}
@@ -263,10 +261,11 @@ local tangrowth={
               chips = card.ability.extra.chips
             }
           elseif bonus == "Money" then
-            G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.money_mod
+            local earned = pokermon.ease_poke_dollars(card, "tangrowth", card.ability.extra.money_mod, true)
+            G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + earned
             G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)}))
             return {
-              dollars = pokermon.ease_poke_dollars(card, "tangrowth", card.ability.extra.money_mod, true),
+              dollars = earned
             }
           end
         end

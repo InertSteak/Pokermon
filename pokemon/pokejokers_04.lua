@@ -1067,15 +1067,13 @@ local tangela={
           card.ability.extra.wilds_scored = card.ability.extra.wilds_scored + 1
         end
         if SMODS.pseudorandom_probability(card, 'tangela', card.ability.extra.num, card.ability.extra.dem, 'tangela') then
-          G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.money_mod
+          local earned = pokermon.ease_poke_dollars(card, "tangela", card.ability.extra.money_mod, true)
+          G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + earned
           G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)}))
           return {
-            message = localize("poke_tangela_bonus"),
-            colour = G.C.BLACK,
             mult = card.ability.extra.mult,
             chips = card.ability.extra.chips,
-            dollars = pokermon.ease_poke_dollars(card, "tangela", card.ability.extra.money_mod, true),
-            remove_default_message = true,
+            dollars = earned,
           }
         else
           local scoring_bonuses = {"Mult", "Chips", "Money"}
@@ -1089,10 +1087,11 @@ local tangela={
               chips = card.ability.extra.chips
             }
           elseif bonus == "Money" then
-            G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + card.ability.extra.money_mod
+            local earned = pokermon.ease_poke_dollars(card, "tangela", card.ability.extra.money_mod, true)
+            G.GAME.dollar_buffer = (G.GAME.dollar_buffer or 0) + earned
             G.E_MANAGER:add_event(Event({func = (function() G.GAME.dollar_buffer = 0; return true end)}))
             return {
-              dollars = pokermon.ease_poke_dollars(card, "tangela", card.ability.extra.money_mod, true),
+              dollars = earned,
             }
           end
         end
