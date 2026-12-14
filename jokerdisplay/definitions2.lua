@@ -251,21 +251,41 @@ end
 }
 
 --	Spinarak
-jd_def["j_poke_spinarak"] = { 
-    text = {
-        { text = "+" },
-        { ref_table = "card.ability.extra", ref_value = "chips", retrigger_type = "mult" }
-    },
-text_config = { colour = G.C.CHIPS },
+jd_def["j_poke_spinarak"] = {
+  text = {
+    { text = "+" },
+    { ref_table = "card.joker_display_values", ref_value = "chips", retrigger_type = "mult" }
+  },
+  text_config = { colour = G.C.CHIPS },
+  calc_function = function(card)
+    local big_card
+    local text, _, scoring_hand = JokerDisplay.evaluate_hand()
+    if text ~= 'Unknown' then
+      for _, scoring_card in pairs(scoring_hand) do
+        if scoring_card:get_id() > 8 then big_card = true; break end
+      end
+    end
+    card.joker_display_values.chips = big_card and 0 or card.ability.extra.chips
+  end
 }
 
 --	Ariados
-jd_def["j_poke_ariados"] = { 
-    text = {
-        { text = "+" },
-        { ref_table = "card.ability.extra", ref_value = "chips", retrigger_type = "mult" }
-    },
-text_config = { colour = G.C.CHIPS },
+jd_def["j_poke_ariados"] = {
+  text = {
+    { text = "+" },
+    { ref_table = "card.joker_display_values", ref_value = "chips", retrigger_type = "mult" }
+  },
+  text_config = { colour = G.C.CHIPS },
+  calc_function = function(card)
+    local big_card
+    local text, _, scoring_hand = JokerDisplay.evaluate_hand()
+    if text ~= 'Unknown' then
+      for _, scoring_card in pairs(scoring_hand) do
+        if scoring_card:get_id() > 8 then big_card = true; break end
+      end
+    end
+    card.joker_display_values.chips = big_card and 0 or card.ability.extra.chips
+  end
 }
 
 --	Crobat
