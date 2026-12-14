@@ -78,19 +78,6 @@ local scizor={
       if my_pos and G.jokers.cards[my_pos+1] and not card.getting_sliced and not G.jokers.cards[my_pos+1].ability.eternal and not G.jokers.cards[my_pos+1].getting_sliced then 
         local sliced_card = G.jokers.cards[my_pos + 1]
         sliced_card.getting_sliced = true
-        
-        
-        if SMODS.pseudorandom_probability(card, 'scizor', card.ability.extra.num, card.ability.extra.dem, 'scizor') then
-          SMODS.scale_card(card, {
-            ref_value = 'Xmult',
-            scalar_value = 'Xmult_multi',
-            operation = 'X',
-            scaling_message = {
-             message = localize('poke_crit_ex'),
-             colour = G.C.RED
-            }
-          })
-        end
 
         G.GAME.joker_buffer = G.GAME.joker_buffer - 1
         G.E_MANAGER:add_event(Event({
