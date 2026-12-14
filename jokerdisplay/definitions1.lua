@@ -95,7 +95,37 @@ jd_def["j_poke_venusaur"] = {
     end
 }
 
+jd_def["j_poke_mega_venusaur"] = {
+  text = {
+    {
+      border_nodes = {
+        { text = "X" },
+        { ref_table = "card.joker_display_values", ref_value = "Xmult" }
+      },
+    },
+  },
+  reminder_text = {
+          { text = "(", colour = G.C.GREY },
+          { ref_table = "card.joker_display_values", ref_value = "bulbcard", colour = G.C.ORANGE },
+          { text = ")", colour = G.C.GREY },
 
+  },
+  reminder_text_config = { colour = G.C.ORANGE, scale = 0.3 },
+  calc_function = function(card)
+      local bulbcard = G.GAME.current_round.bulb1card.id
+      local playing_hand = next(G.play.cards)
+      local count = 0
+      for _, playing_card in ipairs(G.hand.cards) do
+          if playing_hand or not playing_card.highlighted then
+              if not (playing_card.facing == 'back') and not playing_card.debuff and playing_card:get_id() and playing_card:get_id() == bulbcard then
+                  count = count + JokerDisplay.calculate_card_triggers(playing_card, nil, true)
+              end
+          end
+      end
+      card.joker_display_values.Xmult = card.ability.extra.Xmult_multi ^ count
+      card.joker_display_values.bulbcard = localize(G.GAME.current_round.bulb1card.rank, 'ranks')
+  end
+}
 
 jd_def["j_poke_charmander"] = {
     text = {
