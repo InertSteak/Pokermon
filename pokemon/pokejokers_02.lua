@@ -1033,7 +1033,7 @@ local golduck={
   gen = 1,
   blueprint_compat = true,
   calculate = function(self, card, context)
-    if context.setting_ability and not context.unchanged and context.new == 'm_gold' then  
+    if context.setting_ability and not context.unchanged and context.new == 'm_gold' and not context.other_card.ability.poke_scried then
       local earned = pokermon.ease_poke_dollars(card, "golduck", card.ability.extra.money)
       return {
         message = '$'..earned,

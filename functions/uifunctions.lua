@@ -62,7 +62,10 @@ pokermon.ui.update_scry_cardarea = function(scry_view)
          i = i + 1
       end
       if k <= G.GAME.poke_scry_amount and pokermon.cards_dont_match(card, scry_view.cards[i]) then
-         local temp_card = copy_card(card, nil, 0.7)
+         local temp_card = Card(card.T.x, card.T.y, G.CARD_W*(0.7), G.CARD_H*(0.7), G.P_CARDS.empty, 
+                                G.P_CENTERS.c_base, {bypass_back= G.GAME.selected_back.pos})
+         temp_card.ability.poke_scried = true
+         copy_card(card, temp_card, 0.7)
          temp_card.states.drag.can = false
          temp_card.states.hover.can = false
          scry_view:emplace(temp_card)
