@@ -372,19 +372,7 @@ function SMODS.current_mod.calculate(self, context)
   end
 end
 
-local old_end = end_round
-function end_round()
-  old_end()
-  G.E_MANAGER:add_event(Event({
-    trigger = 'after',
-    delay = 0.2,
-    func = function()
-      SMODS.calculate_context({evolution = true})
-      return true
-    end
-  }))
 
-end
 
 local is_showdown_ante_ref = SMODS.is_showdown_ante
 function SMODS.is_showdown_ante(...)

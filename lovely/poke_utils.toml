@@ -218,3 +218,12 @@ pattern = "if card and card.playing_card then SMODS.drawn_cards[#SMODS.drawn_car
 position = "after"
 match_indent = true
 payload = "if card then card.poke_drawn_to = nil end"
+
+# Evolution context
+[[patches]]
+[patches.pattern]
+target = "functions/state_events.lua"
+pattern = "-- TARGET: main end_of_round evaluation"
+position = "after"
+payload = "SMODS.calculate_context({evolution = true})"
+match_indent = true
