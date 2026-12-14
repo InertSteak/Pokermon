@@ -101,10 +101,11 @@ jd_def["j_poke_shinx"] = {
       if text ~= 'Unknown' then
         for _, scoring_card in pairs(scoring_hand) do
           if scoring_card:is_suit("Diamonds") then
-            count = count + (JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand) * #G.poke_scry_view.cards)
+            count = count + JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand)
           end
         end
       end
+      count = count * #G.poke_scry_view.cards
     end
     card.joker_display_values.mult = count * card.ability.extra.mult_mod
     card.joker_display_values.localized_text = localize("Diamonds", 'suits_plural')
@@ -129,10 +130,11 @@ jd_def["j_poke_luxio"] = {
       if text ~= 'Unknown' then
         for _, scoring_card in pairs(scoring_hand) do
           if scoring_card:is_suit("Diamonds") then
-            count = count + (JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand) * #G.poke_scry_view.cards)
+            count = count + JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand)
           end
         end
       end
+      count = count * #G.poke_scry_view.cards
     end
     card.joker_display_values.mult = count * card.ability.extra.mult_mod
     card.joker_display_values.localized_text = localize("Diamonds", 'suits_plural')
@@ -159,20 +161,16 @@ jd_def["j_poke_luxray"] = {
     local count = 0
     if G.play and G.poke_scry_view and next(G.poke_scry_view.cards) then
       local text, _, scoring_hand = JokerDisplay.evaluate_hand()
-      local scry_flush = next(get_flush(G.poke_scry_view.cards))
+      local scry_flush = not not next(get_flush(G.poke_scry_view.cards)) -- turning this into a boolean
+      card.joker_display_values.scry_flush = scry_flush
       if text ~= 'Unknown' then
         for _, scoring_card in pairs(scoring_hand) do
           if scoring_card:is_suit("Diamonds") then
-            if scry_flush then
-              card.joker_display_values.scry_flush = true
-              count = count + (JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand))
-            else
-              card.joker_display_values.scry_flush = false
-              count = count + (JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand) * #G.poke_scry_view.cards)
-            end
+            count = count + JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand)
           end
         end
       end
+      if not scry_flush then count = count * #G.poke_scry_view.cards end -- it's only "per foreseen card" if there's no flush in scry
     else
       card.joker_display_values.scry_flush = false
     end
