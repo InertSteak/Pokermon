@@ -727,7 +727,7 @@ local gulpin={
   blueprint_compat = true,
   eternal_compat = true,
   calculate = function(self, card, context)
-    return pokermon.scaling_evo(self, card, context, "j_poke_swalot", card.ability.extra.item_count, self.config.evo_rqmt)
+    return pokermon.scaling_evo(self, card, context, "j_poke_swalot", card.ability.extra.item_count, self.config.evo_rqmt, nil, true)
   end,
   update = function(self, card, dt)
     if G.STAGE == G.STAGES.RUN then

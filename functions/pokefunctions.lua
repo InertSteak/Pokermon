@@ -340,7 +340,7 @@ pokermon.item_evo = function(self, card, context, forced_key)
     end
 end
 
-pokermon.scaling_evo = function (self, card, context, forced_key, current, target, evo_message)
+pokermon.scaling_evo = function (self, card, context, forced_key, current, target, evo_message, jiggle_reset)
   if (SMODS.Mods["Talisman"] or {}).can_load then
     current = to_big(current)
     target = to_big(target)
@@ -353,7 +353,12 @@ pokermon.scaling_evo = function (self, card, context, forced_key, current, targe
   if pokermon.can_evolve(self, card, context, forced_key, true) and current >= target then
     if not card.ability.extra.juiced then
       card.ability.extra.juiced = true
-      local eval = function(card) return current >= target and card.ability.extra.juiced and not next(SMODS.find_card("j_poke_everstone")) end
+      local eval = nil
+      if not jiggle_reset then
+        eval = function(card) return current >= target and card.ability.extra.juiced and not next(SMODS.find_card("j_poke_everstone")) end
+      else
+        eval = function(card) return current >= target and card.ability.extra.juiced and not next(SMODS.find_card("j_poke_everstone")) and not G.RESET_JIGGLES end
+      end
       juice_card_until(card, eval, true)
     end
   end
