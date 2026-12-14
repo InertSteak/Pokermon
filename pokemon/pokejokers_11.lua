@@ -1279,7 +1279,7 @@ local trapinch={
       if deserts >= 5 then
         local remove_targets = {}
         for j = 1, #G.hand.cards do
-          if not pokermon.is_desert(G.hand.cards[j]) then
+          if not pokermon.is_desert(G.hand.cards[j]) and not G.hand.cards[j].ability.discarded then
             remove_targets[#remove_targets + 1] = G.hand.cards[j]
           end
         end
