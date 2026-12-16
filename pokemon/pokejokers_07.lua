@@ -89,64 +89,57 @@ local bellossom={
     end
 		return {vars = {center.ability.extra.mult}}
   end,
-  rarity = "poke_safari", 
-  cost = 10, 
-  stage = "Two", 
+  rarity = "poke_safari",
+  cost = 10,
+  stage = "Two",
   ptype = "Grass",
   atlas = "Pokedex2",
   gen = 2,
-  blueprint_compat = false,
+  blueprint_compat = true,
   calculate = function(self, card, context)
-    if context.before and context.cardarea == G.jokers and not context.blueprint then
-      local odds = {}
-      for k, v in ipairs(context.scoring_hand) do
-          local upgrade = pseudorandom(pseudoseed('bellossom'))
-          if pokermon.is_odd(v) and upgrade > .50 and not (v.config.center ~= G.P_CENTERS.c_base and v.edition) then
-              odds[#odds+1] = v
-              if v.config.center ~= G.P_CENTERS.c_base and not v.edition then
-                local edition = poll_edition('aura', nil, true, true)
-                v:set_edition(edition, true, true)
-              end
-              if v.config.center == G.P_CENTERS.c_base then
-                local enhancements = {'m_wild', 'm_poke_seed'}
-                local enhancement = pseudorandom_element(enhancements, pseudorandom(pseudoseed('wildorseed')))
-                v:set_ability(G.P_CENTERS[enhancement], nil, true)
-                if enhancement == 'm_poke_seed' then
-                  v:set_sprites(v.config.center)
-                end
-                G.E_MANAGER:add_event(Event({
-                    func = function()
-                        v:juice_up()
-                        return true
-                    end
-                })) 
-              end
-          else
-            v.bellossom_score = true
+    local c = context.blueprint_copier or card
+
+    if context.before and context.cardarea == G.jokers then
+      local petal_dance_flag = false
+      local odds = pokermon.filter(context.scoring_hand, pokermon.is_odd)
+      for _, v in ipairs(odds) do
+        -- Flip a coin to decide if we score or enhance card
+        local upgrade = pseudorandom(pseudoseed('bellossom'))
+        -- Enhance
+        if upgrade >= .50 then
+          if v.config.center == G.P_CENTERS.c_base then
+            local enhancement = pseudorandom_element({'m_wild', 'm_poke_seed'}, pseudorandom(pseudoseed('wildorseed')))
+            pokermon.convert_cards(v, { mod_conv = enhancement }, true, true)
+          -- If odd card is already enhanced then give edition instead
+          elseif not v.edition then
+            local edition = poll_edition('aura', nil, true, true)
+            v:set_edition(edition, true, true)
           end
+          c.bellossom_no_score = c.bellossom_no_score or {}
+          c.bellossom_no_score[v.unique_val] = true
+          petal_dance_flag = true
+        end
       end
-      if #odds > 0 then 
-          return {
-            message = localize("poke_petal_dance_ex"),
-              colour = G.C.MULT,
-              card = card
-          }
+      if petal_dance_flag then
+        return {
+          message = localize("poke_petal_dance_ex"),
+          colour = G.C.MULT,
+          card = card
+        }
       end
     end
-    if context.after and context.cardarea == G.jokers and not context.blueprint then
-      for k, v in ipairs(context.scoring_hand) do
-        if v.bellossom_score then v.bellossom_score = nil end
-      end
+
+    if context.individual and context.cardarea == G.play and not context.other_card.debuff and pokermon.is_odd(context.other_card) then
+      local score_flag = not (c.bellossom_no_score and c.bellossom_no_score[context.other_card.unique_val])
+      return {
+        mult = score_flag and card.ability.extra.mult,
+        card = score_flag and card
+      }
     end
-    if context.individual and context.cardarea == G.play and not context.other_card.debuff then
-      if pokermon.is_odd(context.other_card) then
-          if context.other_card.bellossom_score then
-            return {
-              mult = card.ability.extra.mult,
-              card = card
-            }
-          end
-      end
+
+    -- Clean up "no score" flag
+    if context.after and context.cardarea == G.jokers then
+      c.bellossom_no_score = nil
     end
   end,
   attributes = {"mult", "rank", "ace", "three", "five", "seven", "nine", "modify_card", "enhancements", "editions"},

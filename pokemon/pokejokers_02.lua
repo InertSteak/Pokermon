@@ -649,34 +649,16 @@ local vileplume={
   calculate = function(self, card, context)
     if context.individual and context.cardarea == G.play and not context.other_card.debuff then
       if pokermon.is_odd(context.other_card) then
-          local random = pseudorandom('vileplume')
-          if random < (1/3) then
-            return { 
-              mult = card.ability.extra.mult,
-              card = card
-            }
-          elseif random < (2/3) then
-            return { 
-              x_mult = card.ability.extra.Xmult_multi2,
-              card = card
-            }
-          else
-            return { 
-              x_mult = card.ability.extra.Xmult_multi,
-              card = card
-            }
-          end
-          if random < .50 then
-            return { 
-              x_mult = card.ability.extra.Xmult_multi,
-              card = card
-            }
-          else
-            return { 
-              mult = card.ability.extra.mult,
-              card = card
-            }
-          end
+        local ret = { card = card }
+        local random = pseudorandom('vileplume')
+        if random < (1/3) then
+          ret.mult = card.ability.extra.mult
+        elseif random < (2/3) then
+          ret.x_mult = card.ability.extra.Xmult_multi2
+        else
+          ret.x_mult = card.ability.extra.Xmult_multi
+        end
+        return ret
       end
     end
   end,
