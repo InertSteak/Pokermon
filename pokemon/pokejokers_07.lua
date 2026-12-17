@@ -106,7 +106,7 @@ local bellossom={
         -- Flip a coin to decide if we score or enhance card
         local upgrade = pseudorandom(pseudoseed('bellossom'))
         -- Enhance
-        if upgrade >= .50 then
+        if upgrade >= .50 and not (v.config.center ~= G.P_CENTERS.c_base and v.edition) then
           if v.config.center == G.P_CENTERS.c_base then
             local enhancement = pseudorandom_element({'m_wild', 'm_poke_seed'}, pseudorandom(pseudoseed('wildorseed')))
             pokermon.convert_cards(v, { mod_conv = enhancement }, true, true)
