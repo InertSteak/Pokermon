@@ -85,7 +85,7 @@ local bellossom={
         info_queue[#info_queue+1] = G.P_CENTERS.e_holo
       end
       info_queue[#info_queue+1] = G.P_CENTERS.m_wild
-      info_queue[#info_queue+1] = G.P_CENTERS.m_seed
+      info_queue[#info_queue+1] = G.P_CENTERS.m_poke_seed
     end
 		return {vars = {center.ability.extra.mult}}
   end,
