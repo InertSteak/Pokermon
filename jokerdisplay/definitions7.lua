@@ -210,7 +210,41 @@ jd_def["j_poke_lycanroc_dusk"] = {
 --	Wimpod
 --	Golisopod
 --	Sandygast
+jd_def["j_poke_sandygast"] = {
+  text = {
+    { text = "+" },
+    { ref_table = "card.ability.extra", ref_value = "chips", retrigger_type = "mult" },
+  },
+  text_config = { colour = G.C.CHIPS },
+}
+
 --	Palossand
+jd_def["j_poke_palossand"] = {
+  text = {
+    { text = "+", colour = G.C.CHIPS },
+    { ref_table = "card.ability.extra", ref_value = "chips", retrigger_type = "mult", colour = G.C.CHIPS },
+    { text = " " },
+    {
+      border_nodes = {
+          { text = "X" },
+          { ref_table = "card.joker_display_values", ref_value = "Xmult" }
+      }
+    },
+  },
+  calc_function = function(card)
+    local count = 0
+    local text, _, scoring_hand = JokerDisplay.evaluate_hand()
+    if text ~= 'Unknown' then
+      for _, scoring_card in pairs(scoring_hand) do
+        if scoring_card:is_suit('Spades') and pokermon.total_chips(scoring_card) <= 4 then
+          count = count + JokerDisplay.calculate_card_triggers(scoring_card, scoring_hand)
+        end
+      end
+    end
+    card.joker_display_values.Xmult = card.ability.extra.Xmult_multi ^ count
+  end,
+}
+
 --	Pyukumuku
 --	Type: Null
 --	Silvally

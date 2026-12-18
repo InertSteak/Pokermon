@@ -1298,8 +1298,66 @@ jd_def["j_poke_spinda"] = {
 }
 
 --	Trapinch
+
 --	Vibrava
+jd_def["j_poke_vibrava"] = {
+  text = {
+    { text = "+", colour = G.C.CHIPS },
+    { ref_table = "card.joker_display_values", ref_value = "chips", colour = G.C.CHIPS },
+  },
+  calc_function = function(card)
+    local function card_should_count(playing_card)
+      return (next(G.play.cards) or not playing_card.highlighted)
+         and not (playing_card.facing == 'back')
+         and not playing_card.debuff
+    end
+    local total_chips = 0
+    local text, _, scoring_hand = JokerDisplay.evaluate_hand()
+    local desert_cards = pokermon.filter(scoring_hand, pokermon.is_desert)
+    if text ~= "Unknown" and #desert_cards >= 5 then
+      for _, playing_card in ipairs(G.hand.cards) do
+        if card_should_count(playing_card) then
+          local count = JokerDisplay.calculate_card_triggers(playing_card, nil, true)
+          total_chips = total_chips + (pokermon.total_chips(playing_card) + card.ability.extra.chip_mod) * count
+        end
+      end
+    end
+    card.joker_display_values.chips = total_chips
+  end
+}
+
 --	Flygon
+jd_def["j_poke_flygon"] = {
+  text = {
+    { text = "+", colour = G.C.CHIPS },
+    { ref_table = "card.joker_display_values", ref_value = "chips", colour = G.C.CHIPS },
+  },
+  calc_function = function(card)
+    local function card_should_count(playing_card)
+      return (next(G.play.cards) or not playing_card.highlighted)
+         and not (playing_card.facing == 'back')
+         and not playing_card.debuff
+    end
+    local total_chips = 0
+    local text, _, scoring_hand = JokerDisplay.evaluate_hand()
+    local desert_cards = pokermon.filter(scoring_hand, pokermon.is_desert)
+    if text ~= "Unknown" and #desert_cards >= 5 then
+      for _, playing_card in ipairs(G.hand.cards) do
+        if card_should_count(playing_card) then
+          local count = JokerDisplay.calculate_card_triggers(playing_card, nil, true)
+          total_chips = total_chips + (pokermon.total_chips(playing_card) + card.ability.extra.chip_mod) * count
+        end
+      end
+    end
+    card.joker_display_values.chips = total_chips
+  end,
+  retrigger_function = function(playing_card, scoring_hand, held_in_hand, joker_card)
+    if held_in_hand and pokermon.is_desert(playing_card) then
+      return (joker_card.ability.extra.retriggers * JokerDisplay.calculate_joker_triggers(joker_card)) or 0
+    end
+  end,
+}
+
 --	Cacnea
 --	Cacturne
 jd_def["j_poke_cacturne"] = {
