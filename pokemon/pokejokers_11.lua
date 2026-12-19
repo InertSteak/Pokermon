@@ -138,20 +138,12 @@ local mawile={
     end
     if context.before and #context.full_hand == 1 and G.GAME.current_round.hands_played == 0 then
         G.playing_card = (G.playing_card and G.playing_card + 1) or 1
-          local copy = copy_card(context.full_hand[1], nil, nil, G.playing_card)
-          copy:set_ability(G.P_CENTERS.m_steel, nil, true)
-          pokermon.add_card(copy, card)
+        local copy = copy_card(context.full_hand[1], nil, nil, G.playing_card)
+        copy:set_ability(G.P_CENTERS.m_steel, nil, true)
+        pokermon.add_card(copy, card)
         return {
             message = localize('k_copied_ex'),
             colour = G.C.CHIPS,
-            func = function() -- This is for timing purposes, it runs after the message
-                G.E_MANAGER:add_event(Event({
-                    func = function()
-                        SMODS.calculate_context({ playing_card_added = true, cards = { card_copied } })
-                        return true
-                    end
-                }))
-            end
         }
     end
     
