@@ -10,6 +10,7 @@ pokermon.energy.values = {
   Xmult_mod = .2, Xmult_mod1 = .2, Xmult_mod2 = .2,
   Xmult_multi = .05, Xmult_multi1 = .05, Xmult_multi2 = .05,
   Xchips_multi = .05, Xchips_multi1 = .05, Xchips_multi2 = .05,
+  Xmult_scalar = .05
 }
 pokermon.energy.max = 3
 
