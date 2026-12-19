@@ -63,7 +63,7 @@ local scizor={
   gen = 2,
   perishable_compat = false,
   blueprint_compat = true,
-  poke_custom_values_to_keep = {"mult", "mult_mod", "Xmult"},
+  poke_custom_values_to_keep = {"mult", "mult_mod", "Xmult", "Xmult_scalar"},
   calculate = function(self, card, context)
     if context.ending_shop then
       card.ability.extra.selected = false
@@ -140,7 +140,7 @@ local mega_scizor={
   perishable_compat = true,
   blueprint_compat = true,
   eternal_compat = true,
-  poke_custom_values_to_keep = {"mult", "mult_mod", "Xmult"},
+  poke_custom_values_to_keep = {"mult", "mult_mod", "Xmult", "Xmult_scalar"},
   calculate = function(self, card, context)
     if context.other_joker and context.other_joker.config.center.rarity == 1 then
       return {
