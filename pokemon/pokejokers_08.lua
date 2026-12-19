@@ -49,10 +49,11 @@ local qwilfish = {
 local scizor={
   name = "scizor", 
   pos = {x = 0, y = 6},
-  config = {extra = {mult = 0, mult_mod = 4, Xmult = 1, Xmult_multi = 1.4, num = 1, dem = 4}},
-  loc_vars = function(self, info_queue, center)
-    local num, dem = SMODS.get_probability_vars(center, center.ability.extra.num, center.ability.extra.dem, 'scizor')
-    return {vars = {center.ability.extra.mult, center.ability.extra.mult_mod, center.ability.extra.Xmult, center.ability.extra.Xmult_multi, num, dem}}
+  config = {extra = {mult = 0, mult_mod = 4, Xmult = 1, Xmult_scalar = 1.4, num = 1, dem = 4}},
+  loc_vars = function(self, info_queue, card)
+    local extra = card.ability.extra or self.config.extra
+    local num, dem = SMODS.get_probability_vars(card, extra.num, extra.dem, 'scizor')
+    return {vars = {extra.mult, extra.mult_mod, extra.Xmult, extra.Xmult_scalar, num, dem}}
   end,
   rarity = "poke_safari", 
   cost = 10, 
@@ -62,7 +63,7 @@ local scizor={
   gen = 2,
   perishable_compat = false,
   blueprint_compat = true,
-  poke_custom_values_to_keep = {"mult", "mult_mod", "Xmult", "Xmult_multi"},
+  poke_custom_values_to_keep = {"mult", "mult_mod", "Xmult"},
   calculate = function(self, card, context)
     if context.ending_shop then
       card.ability.extra.selected = false
@@ -71,14 +72,10 @@ local scizor={
     end
     if context.setting_blind and not card.getting_sliced and not context.blueprint then
       card.ability.extra.selected = true
-      local my_pos = nil
-      for i = 1, #G.jokers.cards do
-        if G.jokers.cards[i] == card then my_pos = i; break end
-      end
-      if my_pos and G.jokers.cards[my_pos+1] and not card.getting_sliced and not G.jokers.cards[my_pos+1].ability.eternal and not G.jokers.cards[my_pos+1].getting_sliced then 
-        local sliced_card = G.jokers.cards[my_pos + 1]
-        sliced_card.getting_sliced = true
-
+      local my_pos = get_index(G.jokers.cards, card)
+      local target = my_pos and G.jokers.cards[my_pos + 1]
+      if target and not SMODS.is_eternal(target) and not target.getting_sliced then
+        target.getting_sliced = true
         G.GAME.joker_buffer = G.GAME.joker_buffer - 1
         G.E_MANAGER:add_event(Event({
           func = function()
@@ -86,7 +83,7 @@ local scizor={
             if SMODS.pseudorandom_probability(card, 'scizor', card.ability.extra.num, card.ability.extra.dem, 'scizor') then
               SMODS.scale_card(card, {
                 ref_value = 'Xmult',
-                scalar_value = 'Xmult_multi',
+                scalar_value = 'Xmult_scalar',
                 operation = 'X',
                 scaling_message = {
                  message = localize('poke_crit_ex'),
@@ -101,7 +98,7 @@ local scizor={
               })
             end
             card:juice_up(0.8, 0.8)
-            sliced_card:start_dissolve({ HEX("57ecab") }, nil, 1.6)
+            target:start_dissolve({ HEX("57ecab") }, nil, 1.6)
             play_sound('slice1', 0.96 + math.random() * 0.08)
             return true
           end
@@ -114,7 +111,7 @@ local scizor={
         }
       end
     end
-    if context.joker_main and (card.ability.extra.mult > 0 or card.ability.extra.scizor_chips > 0 or card.ability.extra.scizor_Xmult > 1) then
+    if context.joker_main and (card.ability.extra.mult > 0 or card.ability.extra.Xmult > 1) then
       return {
         message = localize("poke_x_scissor_ex"),
         mult = card.ability.extra.mult,
@@ -130,7 +127,7 @@ local mega_scizor={
   name = "mega_scizor",
   pos = {x = 4, y = 2},
   soul_pos = {x = 5, y = 2},
-  config = {extra = {Xmult_multi = 4, mult = 0, scizor_chips = 0, scizor_Xmult = 1, mult_mod = 4}},
+  config = {extra = {Xmult_multi = 4, mult = 0, mult_mod = 4, Xmult = 1}},
   loc_vars = function(self, info_queue, center)
     return {vars = {center.ability.extra.Xmult_multi}}
   end,
@@ -143,7 +140,7 @@ local mega_scizor={
   perishable_compat = true,
   blueprint_compat = true,
   eternal_compat = true,
-  poke_custom_values_to_keep = {"mult", "scizor_chips", "scizor_Xmult", "mult_mod"},
+  poke_custom_values_to_keep = {"mult", "mult_mod", "Xmult"},
   calculate = function(self, card, context)
     if context.other_joker and context.other_joker.config.center.rarity == 1 then
       return {
@@ -152,8 +149,8 @@ local mega_scizor={
     end
     if context.end_of_round and not context.individual and not context.repetition then
       card:juice_up()
-      for k, v in pairs(G.jokers.cards) do
-        if v.config.center.rarity == 1 and not v.ability.eternal then
+      for _, v in pairs(G.jokers.cards) do
+        if v.config.center.rarity == 1 and not SMODS.is_eternal(v) then
           v:start_dissolve({HEX("57ecab")}, nil, 1.6)
           play_sound('slice1', 0.96+math.random()*0.08)
         end
