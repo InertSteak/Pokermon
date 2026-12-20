@@ -318,20 +318,8 @@ local mystery_egg = {
         attributes = {'stage_baby', 'stage_basic'},
         union = true,
         rarity = false,
+        rarities = {'Common', 'Uncommon', 'Rare'},
         key_append = 'egg',
-        -- This looks like nonsense because we're trying to preserve old behaviour
-        -- Ideally we should be picking a rarity first and then generating a key, but what can do you
-        filter = function(pool)
-          local vanilla_rarities = {["Common"] = 1, ["Uncommon"] = 2, ["Rare"] = 3, ["Legendary"] = 4}
-          for _, v in ipairs(pool) do
-            local center = G.P_CENTERS[v.key] or {}
-            local rarity = vanilla_rarities[center.rarity] or center.rarity
-            if not (rarity == 1 or rarity == 2 or rarity == 3) then
-              v.key = 'UNAVAILABLE'
-            end
-          end
-          return pool
-        end
       }
 
       local center = G.P_CENTERS[poke_key]
