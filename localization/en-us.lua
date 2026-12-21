@@ -2719,11 +2719,11 @@ return {
             j_poke_bellossom = {
                 name = 'Bellossom',
                 text = {
-                    "Played cards with {C:attention}odd{} rank",
-                    "give {C:mult}+#1#{} Mult or become {C:attention}Wild{}",
-                    "or {C:attention}Seed{} cards when scored",
-                    "If already {C:attention}enhanced{}, adds {C:dark_edition}Foil{},",
-                    "{C:dark_edition}Holographic{} or {C:dark_edition}Polychrome{} edition"
+                    "{C:attention}+#2#{} growth level",
+                    "Played cards with {C:attention}odd{}",
+                    "rank give {C:mult}+#1#{} Mult when",
+                    "scored and become {C:attention}Wild{} or",
+                    "{C:attention}Seed{} cards if unenhanced",
                 } 
             },
             j_poke_politoed = {

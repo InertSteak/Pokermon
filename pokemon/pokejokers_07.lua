@@ -71,23 +71,15 @@ local mega_ampharos={
 -- Bellossom 182
 local bellossom={
   name = "bellossom",
-  config = {extra = {mult = 7}},
+  config = {extra = {mult = 7, growth = 1}},
   pos = {x = 0, y = 3},
   loc_vars = function(self, info_queue, center)
     if pokermon_config.detailed_tooltips then
-      if not center.edition or (center.edition and not center.edition.polychrome) then
-        info_queue[#info_queue+1] = G.P_CENTERS.e_polychrome
-      end
-      if not center.edition or (center.edition and not center.edition.foil) then
-        info_queue[#info_queue+1] = G.P_CENTERS.e_foil
-      end
-      if not center.edition or (center.edition and not center.edition.holo) then
-        info_queue[#info_queue+1] = G.P_CENTERS.e_holo
-      end
       info_queue[#info_queue+1] = G.P_CENTERS.m_wild
       info_queue[#info_queue+1] = G.P_CENTERS.m_poke_seed
+      info_queue[#info_queue+1] = {set = 'Other', key = 'growth_level'}
     end
-		return {vars = {center.ability.extra.mult}}
+		return {vars = {center.ability.extra.mult, center.ability.extra.growth}}
   end,
   rarity = "poke_safari",
   cost = 10,
@@ -97,30 +89,15 @@ local bellossom={
   gen = 2,
   blueprint_compat = true,
   calculate = function(self, card, context)
-    local c = context.blueprint_copier or card
-
-    if context.before and context.cardarea == G.jokers then
-      local petal_dance_flag = false
+    if context.before and context.cardarea == G.jokers and not context.blueprint then
       local odds = pokermon.filter(context.scoring_hand, pokermon.is_odd)
       for _, v in ipairs(odds) do
-        -- Flip a coin to decide if we score or enhance card
-        local upgrade = pseudorandom(pseudoseed('bellossom'))
-        -- Enhance
-        if upgrade >= .50 and not (v.config.center ~= G.P_CENTERS.c_base and v.edition) then
-          if v.config.center == G.P_CENTERS.c_base then
-            local enhancement = pseudorandom_element({'m_wild', 'm_poke_seed'}, pseudorandom(pseudoseed('wildorseed')))
-            pokermon.convert_cards(v, { mod_conv = enhancement }, true, true)
-          -- If odd card is already enhanced then give edition instead
-          elseif not v.edition then
-            local edition = poll_edition('aura', nil, true, true)
-            v:set_edition(edition, true, true)
-          end
-          c.bellossom_no_score = c.bellossom_no_score or {}
-          c.bellossom_no_score[v.unique_val] = true
-          petal_dance_flag = true
+        if v.config.center == G.P_CENTERS.c_base then
+          local enhancement = pseudorandom_element({'m_wild', 'm_poke_seed'}, pseudorandom(pseudoseed('wildorseed')))
+          pokermon.convert_cards(v, { mod_conv = enhancement }, true, true)
         end
       end
-      if petal_dance_flag then
+      if #odds > 0 then
         return {
           message = localize("poke_petal_dance_ex"),
           colour = G.C.MULT,
@@ -130,19 +107,18 @@ local bellossom={
     end
 
     if context.individual and context.cardarea == G.play and not context.other_card.debuff and pokermon.is_odd(context.other_card) then
-      local score_flag = not (c.bellossom_no_score and c.bellossom_no_score[context.other_card.unique_val])
       return {
-        mult = score_flag and card.ability.extra.mult,
-        card = score_flag and card
+        mult = card.ability.extra.mult,
       }
     end
-
-    -- Clean up "no score" flag
-    if context.after and context.cardarea == G.jokers then
-      c.bellossom_no_score = nil
-    end
   end,
-  attributes = {"mult", "rank", "ace", "three", "five", "seven", "nine", "modify_card", "enhancements", "editions"},
+  add_to_deck = function(self, card, from_debuff)
+    pokermon.change_growth_level(card.ability.extra.growth)
+  end,
+  remove_from_deck = function(self, card, from_debuff)
+    pokermon.change_growth_level(-card.ability.extra.growth)
+  end,
+  attributes = {"mult", "rank", "ace", "three", "five", "seven", "nine", "modify_card", "enhancements"},
 }
 -- Marill 183
 local marill={
