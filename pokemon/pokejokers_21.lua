@@ -516,25 +516,23 @@ local cryogonal = {
   eternal_compat = true,
   calculate = function(self, card, context)
     if context.before and not context.blueprint then
-      local faces = 0
-      for _, scored_card in ipairs(context.scoring_hand) do
-        if scored_card:is_face() then
-              faces = faces + 1
-              scored_card:set_ability('m_glass', nil, true)
-              G.E_MANAGER:add_event(Event({
-                  func = function()
-                      scored_card:juice_up()
-                      return true
-                  end
-              }))
-        end
+      local faces = pokermon.filter(context.scoring_hand, Card.is_face)
+      for _, scored_card in ipairs(faces) do
+        scored_card:set_ability('m_glass', nil, true)
+        scored_card:set_ability('m_glass', nil, true) -- Apparently we need to do this twice because setting it to glass is bugged and doesn't shatter properly.
+        G.E_MANAGER:add_event(Event({
+          func = function()
+            scored_card:juice_up()
+            return true
+          end
+        }))
       end
-      if faces > 0 then
-          return {
-              message = localize('poke_glass_ex'),
-              colour = G.C.MONEY
-          }
-     end
+      if #faces > 0 then
+        return {
+          message = localize('poke_glass_ex'),
+          colour = G.C.MONEY
+        }
+      end
     end
   end,
 }
