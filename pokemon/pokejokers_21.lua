@@ -362,7 +362,7 @@ local axew={
     if context.modify_hand and (context.scoring_name == card.ability.extra.targets[1][1] or context.scoring_name == card.ability.extra.targets[2][1]) and card.ability.extra.active then
       mult = mod_mult(mult * 2)
       hand_chips = mod_chips(hand_chips * 2)
-      update_hand_text({ sound = 'gong'}, { chips = hand_chips, mult = mult })
+      update_hand_text({ sound = 'gong', volume = 0.5}, { chips = hand_chips, mult = mult })
       card:juice_up()
       card.ability.extra.active = false
     end
@@ -419,7 +419,7 @@ local fraxure={
     if context.modify_hand and (context.scoring_name == card.ability.extra.targets[1][1] or context.scoring_name == card.ability.extra.targets[2][1]) then
       mult = mod_mult(mult * 2)
       hand_chips = mod_chips(hand_chips * 2)
-      update_hand_text({ sound = 'gong' }, { chips = hand_chips, mult = mult })
+      update_hand_text({ sound = 'gong', volume = 0.5 }, { chips = hand_chips, mult = mult })
       card:juice_up()
     end
     return pokermon.scaling_evo(self, card, context, "j_poke_haxorus", card.ability.extra.nature_played, self.config.evo_rqmt)
@@ -467,7 +467,7 @@ local haxorus={
     if context.modify_hand and (context.scoring_name == card.ability.extra.targets[1][1] or context.scoring_name == card.ability.extra.targets[2][1]) then
       mult = mod_mult(mult * 3)
       hand_chips = mod_chips(hand_chips * 3)
-      update_hand_text({ sound = 'gong'}, { chips = hand_chips, mult = mult })
+      update_hand_text({ sound = 'gong', volume = 0.5}, { chips = hand_chips, mult = mult })
       card:juice_up()
     end
   end,
