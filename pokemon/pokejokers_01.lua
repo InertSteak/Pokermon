@@ -348,7 +348,7 @@ local mega_charizard_x = {
   gen = 1,
   blueprint_compat = true,
   calculate = function(self, card, context)
-    if context.individual and not context.end_of_round then
+    if context.individual and context.cardarea == G.play and not context.end_of_round then
       if G.GAME.current_round.discards_left == card.ability.extra.d_remaining then
         return {
           xmult = card.ability.extra.Xmult_multi
