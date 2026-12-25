@@ -95,6 +95,9 @@ local megastone = {
       pokermon.devolve(target, forced_key)
     end
     card.ability.extra.usable = false
+    
+    --Workaround for steamodded issue
+    if not card.added_to_deck then card.added_to_deck = true end
   end,
   calculate = function(self, card, context)
     if context.end_of_round then
