@@ -46,3 +46,8 @@ end
 if (SMODS.Mods["SilkTouch"] or {}).can_load then
   assert(SMODS.load_file("mod_compat/silktouch/silktouch.lua"))()
 end
+
+--Load SilkTouch Compatibility
+if (SMODS.Mods["Malverk"] or {}).can_load then
+  assert(SMODS.load_file("mod_compat/malverk/malverk.lua"))()
+end
