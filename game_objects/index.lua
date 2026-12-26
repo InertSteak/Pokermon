@@ -25,6 +25,28 @@ local load_item_dir = function(name, map_item, auto_discovery)
   end
 end
 
+--Load Custom Rarities
+SMODS.Rarity{
+    key = "safari",
+    default_weight = 0,
+    badge_colour = HEX("F2C74E"),
+    pools = {["Joker"] = true},
+    get_weight = function(self, weight, object_type)
+        return weight
+    end,
+}
+
+SMODS.Rarity{
+    key = "mega",
+    default_weight = 0,
+     -- color from bulbapedia (effect color around Mega Blaziken artwork: https://bulbapedia.bulbagarden.net/wiki/File:Blaziken_Mega_Evolution.png)
+    badge_colour = HEX("E8578E"),
+    pools = {["Joker"] = true},
+    get_weight = function(self, weight, object_type)
+        return weight
+    end,
+}
+
 --Load pokemon file
 load_item_dir("pokemon", pokermon.load_pokemon)
 

@@ -6,52 +6,11 @@ if SMODS.current_mod then
 end
 
 pokermon = { energy = {}, ui = {}, sprites = {} }
+pokermon_config = SMODS.current_mod.config
 SMODS.current_mod.optional_features = { quantum_enhancements = true, object_weights = true }
-
---Undiscovered sprites, mostly for testing some localization things since the game crashes without them
---This can probably have a better integration or just be removed altogether since everything is discovered anyways
--- -Jevonn
-SMODS.UndiscoveredSprite({
-	key = "Energy",
-	atlas = "unergy",
-	path = "unergy.png",
-	pos = { x = 0, y = 0 },
-	px = 71,
-	py = 95,
-})()
-SMODS.UndiscoveredSprite({
-	key = "Item",
-	atlas = "unitem",
-	path = "unitem.png",
-	pos = { x = 0, y = 0 },
-	px = 71,
-	py = 95,
-})()
 
 --Get mod path and load other files
 local mod_dir = ''..SMODS.current_mod.path
-pokermon_config = SMODS.current_mod.config
-
---Load Custom Rarities
-SMODS.Rarity{
-    key = "safari",
-    default_weight = 0,
-    badge_colour = HEX("F2C74E"),
-    pools = {["Joker"] = true},
-    get_weight = function(self, weight, object_type)
-        return weight
-    end,
-}
-SMODS.Rarity{
-    key = "mega",
-    default_weight = 0,
-     -- color from bulbapedia (effect color around Mega Blaziken artwork: https://bulbapedia.bulbagarden.net/wiki/File:Blaziken_Mega_Evolution.png)
-    badge_colour = HEX("E8578E"),
-    pools = {["Joker"] = true},
-    get_weight = function(self, weight, object_type)
-        return weight
-    end,
-}
 
 local load_helper_directory = function(dirname)
   local pfiles = NFS.getDirectoryItems(mod_dir .. dirname)

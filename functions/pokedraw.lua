@@ -1,5 +1,5 @@
-SMODS.Shader({ key = 'zorua', path = 'zorua.fs' })()
-SMODS.Shader({ key = 'evolution', path = 'evolution.fs' })()
+SMODS.Shader({ key = 'zorua', path = 'zorua.fs' })
+SMODS.Shader({ key = 'evolution', path = 'evolution.fs' })
 
 SMODS.DrawStep({
    key = 'zorua_shadow',

@@ -24,6 +24,27 @@ local item = {
   default = "c_poke_pokeball"
 }
 
+--Undiscovered sprites, mostly for testing some localization things since the game crashes without them
+--This can probably have a better integration or just be removed altogether since everything is discovered anyways
+-- -Jevonn
+SMODS.UndiscoveredSprite({
+	key = "Energy",
+	atlas = "unergy",
+	path = "unergy.png",
+	pos = { x = 0, y = 0 },
+	px = 71,
+	py = 95,
+})
+
+SMODS.UndiscoveredSprite({
+	key = "Item",
+	atlas = "unitem",
+	path = "unitem.png",
+	pos = { x = 0, y = 0 },
+	px = 71,
+	py = 95,
+})
+
 return {name = "Pokemon Consumable Types",
         list = {energy, item}
 }
