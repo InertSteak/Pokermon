@@ -41,8 +41,8 @@ assert(SMODS.load_file("functions/apifunctions.lua"))()
 --Load Sprites Functions
 assert(SMODS.load_file("functions/spritefunctions.lua"))()
 
---Load Atlas/Sound/Texture file
-assert(SMODS.load_file("pokeatlas.lua"))()
+--Load Atlas/Sound/Texture files
+load_helper_directory("pokeatlases")
 
 --Load InputManager file
 assert(SMODS.load_file("functions/inputmanager.lua"))()
