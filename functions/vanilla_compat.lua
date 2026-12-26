@@ -1,4 +1,6 @@
 local E = pokermon.energy
+
+--#region Energy
 -- Handle the hardcoded vanilla jokers because I have hatred and rage inside my heart
 
 --#region Hooks
@@ -81,3 +83,23 @@ end
 G.E_MANAGER:add_event(Event({ func = fix_business_card_text }))
 
 --#endregion Loc_Text
+--#endregion Energy
+
+--#region ownership
+
+-- Changing these vouchers to increase interest cap rather than hard setting it
+for _, voucher in ipairs({
+  {key = 'seed_money', amt = 25},
+  {key = 'money_tree', amt = 50}
+}) do
+  SMODS.Voucher:take_ownership(voucher.key, {
+    redeem = function(self, card)
+      G.E_MANAGER:add_event(Event({
+        func = function()
+          G.GAME.interest_cap = G.GAME.interest_cap + voucher.amt
+          return true
+        end
+      }))
+    end
+  }, true)
+end

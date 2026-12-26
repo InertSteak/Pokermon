@@ -50,6 +50,9 @@ assert(SMODS.load_file("functions/inputmanager.lua"))()
 --Load DisplayCard file
 assert(SMODS.load_file("functions/displaycard.lua"))()
 
+--We take ownership of and change a few things in vanilla for compatibility reasons.
+assert(SMODS.load_file("functions/vanilla_compat.lua"))()
+
 --Load UI files
 load_helper_directory('functions/ui')
 load_helper_directory('functions/game_ui')
@@ -68,44 +71,3 @@ assert(SMODS.load_file("functions/pokecompat.lua"))()
 
 -- Sets custom skins according to config on load
 G.E_MANAGER:add_event(Event({ func = G.FUNCS.poke_toggle_pokermon_skins }))
-
-local set_edition = Card.set_edition
-function Card:set_edition(edition, immediate, silent)
-  if (edition and edition == "e_poke_shiny" and not pokermon_config.shiny_playing_cards) and (self.ability.set ~= 'Joker' and self.ability.set ~= 'Edition') then return end
-  return set_edition(self, edition, immediate, silent)
-end
-
---Add Jirachi's Negative rate increase
-
-local previous_neg_get_weight = G.P_CENTERS.e_negative.get_weight
-G.P_CENTERS.e_negative.get_weight = function(self)
-  return previous_neg_get_weight(self) + ((G.GAME.poke_negative_edition_rate or 1) - 1) * G.P_CENTERS.e_negative.weight
-end
-
--- polychrome steals negative's chances with the Hone / Glow Up voucher, so we're gonna steal it back (won't decrease past base weight)
-local previous_poly_get_weight = G.P_CENTERS.e_polychrome.get_weight
-G.P_CENTERS.e_polychrome.get_weight = function(self)
-  return math.max(G.P_CENTERS.e_polychrome.weight, previous_poly_get_weight(self) - ((G.GAME.poke_negative_edition_rate or 1) - 1) * G.P_CENTERS.e_negative.weight)
-end
-
--- Changing these vouchers to increase interest cap rather than hard setting it
-SMODS.Voucher:take_ownership('seed_money', {
-  redeem = function(self, card)
-    G.E_MANAGER:add_event(Event({
-      func = function()
-          G.GAME.interest_cap = G.GAME.interest_cap + 25
-          return true
-      end
-    }))
-  end
-}, true)
-SMODS.Voucher:take_ownership('money_tree', {
-  redeem = function(self, card)
-    G.E_MANAGER:add_event(Event({
-      func = function()
-          G.GAME.interest_cap = G.GAME.interest_cap + 50
-          return true
-      end
-    }))
-  end
-}, true)
