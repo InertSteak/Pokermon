@@ -18,7 +18,7 @@ SMODS.UndiscoveredSprite({
 	pos = { x = 0, y = 0 },
 	px = 71,
 	py = 95,
-}):register()
+})()
 SMODS.UndiscoveredSprite({
 	key = "Item",
 	atlas = "unitem",
@@ -26,7 +26,7 @@ SMODS.UndiscoveredSprite({
 	pos = { x = 0, y = 0 },
 	px = 71,
 	py = 95,
-}):register()
+})()
 
 --Get mod path and load other files
 local mod_dir = ''..SMODS.current_mod.path
@@ -129,20 +129,6 @@ end
 local previous_poly_get_weight = G.P_CENTERS.e_polychrome.get_weight
 G.P_CENTERS.e_polychrome.get_weight = function(self)
   return math.max(G.P_CENTERS.e_polychrome.weight, previous_poly_get_weight(self) - ((G.GAME.poke_negative_edition_rate or 1) - 1) * G.P_CENTERS.e_negative.weight)
-end
-
---To support Debris sleeve combo
-local card_set_ability_old = Card.set_ability
-function Card:set_ability(center, initial, delay_sprites)
-  if G.GAME.modifiers.poke_negative_hazards and self.config.center and self.config.center.key == "m_poke_hazard" and self.ability and self.ability.card_limit then
-      self.ability.card_limit = self.ability.card_limit - 1
-  end
-  local ret = card_set_ability_old(self, center, initial, delay_sprites)
-  if G.GAME.modifiers.poke_negative_hazards and self.config.center and self.config.center.key == "m_poke_hazard" then
-      if not self.ability then self.ability = {} end
-      self.ability.card_limit = (self.ability.card_limit or 0) + 1
-  end
-  return ret
 end
 
 -- Changing these vouchers to increase interest cap rather than hard setting it

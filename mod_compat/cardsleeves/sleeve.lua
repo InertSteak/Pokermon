@@ -1,20 +1,3 @@
-local init = function()
-  local backapply_orig = Back.apply_to_run
-  function Back.apply_to_run(self)
-    backapply_orig(self)
-    			G.E_MANAGER:add_event(Event({
-					func = function()
-            if G.GAME.modifiers.poke_force_seal then
-              for i = 1, #G.playing_cards do
-                G.playing_cards[i]:set_seal(G.GAME.modifiers.poke_force_seal, true)
-              end
-            end
-						return true
-					end,
-				}))
-  end
-end
-
 -- Pokemon Sleeve
 	local pokemonsleeve = {
 		key = 'pokemonsleeve',
@@ -425,6 +408,39 @@ if pokermon_config.pokemon_legacy then
   local legacy_sleeves = {obituarysleeve, revenantsleeve}
   for i = 1, #legacy_sleeves do
     slist[#slist + 1] = legacy_sleeves[i]
+  end
+end
+
+local init = function()
+  local backapply_orig = Back.apply_to_run
+  function Back.apply_to_run(self)
+    backapply_orig(self)
+    G.E_MANAGER:add_event(Event({
+      func = function()
+        if G.GAME.modifiers.poke_force_seal then
+          for i = 1, #G.playing_cards do
+            G.playing_cards[i]:set_seal(G.GAME.modifiers.poke_force_seal, true)
+          end
+        end
+        return true
+      end,
+    }))
+  end
+
+  --To support Debris sleeve combo
+  local card_set_ability_old = Card.set_ability
+  function Card:set_ability(center, initial, delay_sprites)
+    if G.GAME.modifiers.poke_negative_hazards
+        and self.config.center_key == "m_poke_hazard"
+        and self.ability and self.ability.card_limit then
+      self.ability.card_limit = self.ability.card_limit - 1
+    end
+    local ret = card_set_ability_old(self, center, initial, delay_sprites)
+    if G.GAME.modifiers.poke_negative_hazards and self.config.center_key == "m_poke_hazard" then
+      if not self.ability then self.ability = {} end
+      self.ability.card_limit = (self.ability.card_limit or 0) + 1
+    end
+    return ret
   end
 end
 
