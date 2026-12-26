@@ -941,37 +941,6 @@ local jirachi_copy = {
   end
 }
 
-local jirachi_negging = {
-  name = "jirachi_negging", 
-  pos = { x = 0, y = 1 },
-  config = {extra = {slots = 2, chance = 2}},
-  loc_vars = function(self, info_queue, card)
-    return {vars = {}}
-  end,
-  rarity = 4,
-  cost = 20,
-  stage = "Legendary",
-  ptype = "Metal",
-  atlas = pokermon_config.pokemon_altart and "jirachi" or "altjirachi",
-  gen = 3,
-  aux_poke = true,
-  no_collection = true,
-  perishable_compat = false,
-  blueprint_compat = false,
-  add_to_deck = function(self, card, from_debuff)
-    G.jokers.config.card_limit = G.jokers.config.card_limit + card.ability.extra.slots
-    G.GAME.poke_negative_edition_rate = (G.GAME.poke_negative_edition_rate or 1) * card.ability.extra.chance
-  end,
-  remove_from_deck = function(self, card, from_debuff)
-    G.jokers.config.card_limit = G.jokers.config.card_limit - card.ability.extra.slots
-    G.GAME.poke_negative_edition_rate = (G.GAME.poke_negative_edition_rate or 1) / card.ability.extra.chance
-  end,
-  custom_pool_func = true,
-  in_pool = function(self)
-    return false
-  end
-}
-
 local jirachi_power = {
   name = "jirachi_power", 
   pos = { x = 4, y = 0 },
