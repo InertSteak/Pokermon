@@ -70,8 +70,6 @@ assert(SMODS.load_file("functions/pokefunctions.lua"))()
 --Load energy functions
 load_helper_directory("functions/energy")
 
-assert(SMODS.load_file("functions/pokefamily.lua"))()
-
 --Load Draw Logic file
 assert(SMODS.load_file("functions/pokedraw.lua"))()
 

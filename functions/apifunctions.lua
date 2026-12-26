@@ -77,10 +77,6 @@ pokermon.load_pokemon = function(item)
   SMODS.Joker(item)
 end
 
-pokermon.add_family = function(family)
-  pokermon.add_to_family(nil, family)
-end
-
 pokermon.Pokemon = function(item, custom_prefix, custom_atlas)
   if custom_prefix then
     item.poke_custom_prefix = custom_prefix
@@ -108,4 +104,8 @@ end
 pokermon.add_stage = function(stage, prev_stage, next_stage)
   SMODS.Attribute {key = 'stage_' .. stage:lower() }
   POKE_STAGES[stage] = { prev = prev_stage, next = next_stage }
+end
+
+pokermon.add_family = function(family)
+  pokermon.add_to_family(nil, family)
 end
