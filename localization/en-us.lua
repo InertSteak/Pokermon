@@ -6950,6 +6950,22 @@ return {
                     "from all {C:attention}consumable{} packs",
                 },
             },
+            v_poke_pokemart = {
+                name = "Poké Mart",
+                text = {
+                    "{C:poke_item}Item{} cards appear",
+                    "{C:attention}#1#X{} more frequently",
+                    "in the shop"
+                },
+            },
+            v_poke_departmentstore = {
+                name = "Department Store",
+                text = {
+                    "{C:poke_item}Item{} cards appear",
+                    "{C:attention}#1#X{} more frequently",
+                    "in the shop"
+                },
+            },
         },
         Other = {
 
