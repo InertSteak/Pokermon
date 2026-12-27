@@ -83,7 +83,7 @@ pokermon.generate_energy_ui = function(card)
         n = G.UIT.T,
         config = {
           text = "/" .. (E.get_card_maximum(card)),
-          colour = (card.ability.e_limit_up or 0) > 0 and HEX("FF7ABF") or base_text_colour,
+          colour = (card.ability.poke_e_limit_up or 0) > 0 and HEX("FF7ABF") or base_text_colour,
           scale = 0.32
         }
       } or nil
