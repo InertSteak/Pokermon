@@ -57,9 +57,6 @@ assert(SMODS.load_file("functions/vanilla_compat.lua"))()
 load_helper_directory('functions/ui')
 load_helper_directory('functions/game_ui')
 
---Load quip file
-assert(SMODS.load_file("pokequips.lua"))()
-
 --Load Game Objects
 assert(SMODS.load_file("game_objects/index.lua"))()
 
