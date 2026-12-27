@@ -85,7 +85,7 @@ G.E_MANAGER:add_event(Event({ func = fix_business_card_text }))
 --#endregion Loc_Text
 --#endregion Energy
 
---#region ownership
+--#region Other
 
 -- Changing these vouchers to increase interest cap rather than hard setting it
 for _, voucher in ipairs({
@@ -103,3 +103,5 @@ for _, voucher in ipairs({
     end
   }, true)
 end
+
+--#endregion Other
