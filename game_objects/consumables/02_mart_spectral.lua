@@ -199,17 +199,15 @@ local nightmare = {
   discovered = true,
   use = function(self, card)
     local choice = pokermon.find_leftmost_or_highlighted()
-    if choice then
-      local energy = pokermon.get_matching_energy(choice, true) or "c_poke_colorless_energy"
-      if energy then
-        local max = (energy == "c_poke_bird_energy") and 1 or 2
-        for _ = 1, max do
-          local _card = SMODS.add_card({set = "poke_energy", area = G.consumeables, key = energy, skip_materialize = true, soulable = true})
-          _card:set_edition({negative = true}, true)
-        end
+    local energy = pokermon.get_matching_energy(choice, true) or "c_poke_colorless_energy"
+    if energy then
+      local max = (energy == "c_poke_bird_energy") and 1 or 2
+      for _ = 1, max do
+        local _card = SMODS.add_card({set = "poke_energy", area = G.consumeables, key = energy, skip_materialize = true, soulable = true})
+        _card:set_edition({negative = true}, true)
       end
-      SMODS.destroy_cards(choice)
     end
+    SMODS.destroy_cards(choice)
   end,
   can_use = function(self, card)
     local choice = pokermon.find_leftmost_or_highlighted()

@@ -10,6 +10,9 @@ pokermon.energy.values = pokermon.energy.scale_factor
 ---@deprecated use pokermon.get_matching_energy instead
 pokermon.energy.get_matching_energy = pokermon.get_matching_energy
 
+---@deprecated use pokermon.energy.can_increase instead
+pokermon.energy.can_increase_energy = pokermon.energy.can_increase
+
 ---@deprecated use pokermon.energy.energize instead
 pokermon.energy.increase = function(card, etype, amount, silent)
   return pokermon.energy.energize(card, amount, etype, {silent = silent})

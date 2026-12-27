@@ -109,9 +109,9 @@ local double_rainbow_energy = SMODS.merge_defaults({
   pos = { x = 0, y = 6 },
   etype = "Trans",
   use = function(self, card, area, copier)
-    local target = pokermon.find_leftmost_or_highlighted(function(joker) return self:can_use(joker) end)
+    local target = self:can_use(card)
     local remainder = E.get_card_maximum(target) - E.get_count(target)
-    E.energize(target, math.min(2, remainder))
+    if target then E.energize(target, math.min(2, remainder)) end
     if not G.GAME.modifiers.no_interest then
       G.GAME.modifiers.poke_reset_no_interest = true
       G.GAME.modifiers.no_interest = true

@@ -34,7 +34,7 @@ end
 ---@param etype? string
 ---@param args table
 E.energize = function(card, amount, etype, args)
-  if not args then args = {} end
+  if not args or type(args) ~= 'table' then args = {} end
   if not amount then amount = 1 end
 
   if amount == "evolving" then
