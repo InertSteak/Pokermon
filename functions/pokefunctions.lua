@@ -200,7 +200,7 @@ pokermon.apply_kept_values = function(card, new_center, values, custom_values)
       new_center:set_ability(card)
     end
     if card.ability.poke_energy_count or card.ability.poke_c_energy_count then
-      pokermon.energy.energize(card, 'evolving', nil, {center = new_center, silent = true})
+      pokermon.energy.energize(card, 'evolving', {center = new_center, silent = true})
     end
   end
 
@@ -272,7 +272,7 @@ pokermon.backend_evolve = function(card, to_key, energize_amount)
   end
 
   if energize_amount then
-    pokermon.energy.energize(card, energize_amount, 'Trans')
+    pokermon.energy.energize(card, energize_amount, {etype = 'Trans'})
   end
 
   --Stops pokemon shaking

@@ -11,7 +11,7 @@ end
 E.e_use = function(self, card, area, copier, exclude_spoon)
   -- check if valid target to energize
   local choice = self:can_use(card)
-  if choice then E.energize(choice, 1, self.etype) end
+  if choice then E.energize(choice, 1, {etype = self.etype}) end
   -- extra effects
   play_sound('poke_energy_use', 1, 0.5)
   if not exclude_spoon then pokermon.set_spoon_item(card) end
@@ -96,7 +96,7 @@ local bird_energy = SMODS.merge_defaults({
   end,
   use = function(self, card, area, copier)
     local choice = pokermon.find_leftmost_or_highlighted(function(joker) return self:can_use(joker) end)
-    if choice then E.energize(choice, E.get_card_maximum(card), self.etype) end
+    if choice then E.energize(choice, E.get_card_maximum(card), {etype = self.etype}) end
   end,
   in_pool = function(self) return false end
 }, pokermon.energy_template)

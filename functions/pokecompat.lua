@@ -15,10 +15,10 @@ pokermon.energy.can_increase_energy = pokermon.energy.can_increase
 
 ---@deprecated use pokermon.energy.energize instead
 pokermon.energy.increase = function(card, etype, amount, silent)
-  return pokermon.energy.energize(card, amount, etype, {silent = silent})
+  return pokermon.energy.energize(card, amount, {etype = etype, silent = silent})
 end
 
 ---@deprecated use pokermon.energy.energize instead
 pokermon.energy.modify = function(card, etype, amount, silent)
-  return pokermon.energy.energize(card, amount, etype, {silent = silent})
+  return pokermon.energy.energize(card, amount, {etype = etype, silent = silent})
 end

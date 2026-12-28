@@ -31,9 +31,8 @@ end
 
 ---@param card Card
 ---@param amount number | "evolving"
----@param etype? string
 ---@param args table
-E.energize = function(card, amount, etype, args)
+E.energize = function(card, amount, args)
   if not args or type(args) ~= 'table' then args = {} end
   if not amount then amount = 1 end
 
@@ -41,8 +40,8 @@ E.energize = function(card, amount, etype, args)
     local ecount, ccount = E.get_count(card, true)
     amount = ecount + ccount / 2
   else
-    if not args.skip_count then E.modify_counts(card, etype, amount) end
-    if E.apply_colorless_penalty(card, etype) or args.apply_colorless_penalty then amount = amount / 2 end
+    if not args.skip_count then E.modify_counts(card, args.etype, amount) end
+    if E.apply_colorless_penalty(card, args.etype) or args.force_c_penalty then amount = amount / 2 end
   end
 
   E.backend_energize(card, args.center, amount)

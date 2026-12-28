@@ -883,7 +883,7 @@ local jirachi_copy = {
       end
       --prevent evolution
       other_joker.gone = true
-      pokermon.energy.energize(fake_card, card.ability.extra.energy_buff, nil, {silent = true})
+      pokermon.energy.energize(fake_card, card.ability.extra.energy_buff, {silent = true})
 
       local true_ability = other_joker.ability
       other_joker.ability = fake_card.ability
