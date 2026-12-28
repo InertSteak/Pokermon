@@ -42,7 +42,7 @@ E.energize = function(card, amount, etype, args)
     amount = ecount + ccount / 2
   else
     if not args.skip_count then E.modify_counts(card, etype, amount) end
-    if E.apply_colorless_penalty(card, etype) then amount = amount / 2 end
+    if E.apply_colorless_penalty(card, etype) or args.apply_colorless_penalty then amount = amount / 2 end
   end
 
   E.backend_energize(card, args.center, amount)
