@@ -112,6 +112,7 @@ local double_rainbow_energy = SMODS.merge_defaults({
     local target = self:can_use(card)
     local remainder = E.get_card_maximum(target) - E.get_count(target)
     if target then E.energize(target, math.min(2, remainder)) end
+    play_sound('poke_energy_use', 1, 0.5)
     if not G.GAME.modifiers.no_interest then
       G.GAME.modifiers.poke_reset_no_interest = true
       G.GAME.modifiers.no_interest = true
