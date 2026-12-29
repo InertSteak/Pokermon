@@ -24,7 +24,7 @@ E.scale_factor = {
 ---@param key string
 E.get_scale_factor = function(key)
   local cleaned_key = key:gsub('(.+)%d', '%1') -- Allows for mult1, mult2, etc.
-  return E.scale_factor[cleaned_key] and cleaned_key
+  return E.scale_factor[cleaned_key] and cleaned_key, E.scale_factor[cleaned_key]
 end
 
 --#region Energize
@@ -77,7 +77,9 @@ E.increment_value = function(card, value, field, base, amount)
   if scale_factor and type(value) == "number" and value > 0 then
     local old_value = value
     value = E.get_energized_value(value, scale_factor, base, amount)
-    value = E.apply_precision(card, value, scale_factor, old_value)
+    if not pokermon_config.precise_energy then
+      value = E.apply_precision(card, value, scale_factor, old_value)
+    end
   end
   return value
 end
@@ -122,7 +124,6 @@ end
 --#region Precision
 
 E.apply_precision = function(card, value, field, old_value)
-  if pokermon_config.precise_energy then return value end
   local rounded, frac = E.round_value(value, field)
   if frac then
     local increased = rounded > 0
