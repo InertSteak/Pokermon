@@ -20,7 +20,7 @@ local load_helper_directory = function(dirname)
 end
 
 --Load constants + resources
-load_helper_directory("functions/_resources")
+load_helper_directory("functions/resources")
 
 --Load function files
 assert(SMODS.load_file("functions/pokeutils.lua"))()
