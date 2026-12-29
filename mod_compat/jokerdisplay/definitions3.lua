@@ -929,8 +929,6 @@ jd_def["j_poke_delcatty"] = {
         true_copy:update_joker_display(true)
       elseif copied_joker then
         true_copy = copy_card(copied_joker)
-        card.joker_display_values.to_track = {}
-        card.joker_display_values.extra_to_track = {}
         pokermon.energy.energize(true_copy, card.ability.extra.energy_buff, {silent = true})
         for k,v in pairs(copied_joker.ability) do
           if type(true_copy.ability[k]) ~= "table" then
