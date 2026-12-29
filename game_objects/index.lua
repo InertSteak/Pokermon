@@ -51,7 +51,7 @@ SMODS.Rarity{
 load_item_dir("pokemon", pokermon.load_pokemon)
 
 --Load consumable types
-load_item_dir("consumable types", SMODS.ConsumableType, true)
+load_item_dir("consumable_types", SMODS.ConsumableType, true)
 
 --Load consumables
 load_item_dir("consumables", SMODS.Consumable, true)
