@@ -926,7 +926,6 @@ jd_def["j_poke_delcatty"] = {
     if true_copy then
       if card.joker_display_values and card.joker_display_values.fake_card and card.joker_display_values.fake_card.config.center.key == true_copy.config.center.key then
         true_copy = card.joker_display_values.fake_card
-        pokermon.energy.energize(true_copy, card.ability.extra.energy_buff, {silent = true})
         true_copy:update_joker_display(true)
       elseif copied_joker then
         true_copy = copy_card(copied_joker)
