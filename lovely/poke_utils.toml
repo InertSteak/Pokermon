@@ -225,5 +225,13 @@ payload = "if card then card.poke_drawn_to = nil end"
 target = "functions/state_events.lua"
 pattern = "-- TARGET: main end_of_round evaluation"
 position = "after"
-payload = "SMODS.calculate_context({evolution = true})"
+payload = '''
+G.E_MANAGER:add_event(Event({
+    trigger = 'immediate',
+    func = (function()
+      SMODS.calculate_context({evolution = true})
+      return true
+    end)
+}))
+'''
 match_indent = true

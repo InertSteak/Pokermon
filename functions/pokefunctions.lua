@@ -278,6 +278,9 @@ pokermon.backend_evolve = function(card, to_key, energize_amount)
   if type(card.ability.extra) == "table" then
     card.ability.extra.juiced = nil
   end
+  
+  --Makes sure joker changes are saved
+  save_run()
 end
 
 pokermon.can_evolve = function(self, card, context, forced_key, ignore_step, allow_level)
