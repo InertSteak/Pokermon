@@ -355,6 +355,7 @@ local kleavor={
                               no_edition = true,
                               key_append = 'kleavor',
                             }
+        SMODS.calculate_context({ playing_card_added = true, cards = { stone_added } })
 
         G.GAME.joker_buffer = G.GAME.joker_buffer - 1
         G.E_MANAGER:add_event(Event({
