@@ -113,7 +113,76 @@ local superrod = { --enable save button in every booster pack
   end
 }
 
+local pokemart = { -- more common Items in shop
+	key = "pokemart",
+	atlas = "AtlasVouchersBasic",
+  order = 37,
+  set = "Voucher",
+  pos = { x = 0, y = 1 },
+  config = {extra = {rate = 2}},
+  discovered = true,
+  unlocked = true,
+  available = true,
+  cost = 10,
+  loc_vars = function(self, info_queue, card)
+    return { vars = { card.ability.extra.rate } }
+	end,
+  redeem = function(self, card)
+    G.E_MANAGER:add_event(Event({
+      func = function()
+        G.GAME.poke_item_rate = G.GAME.poke_item_rate * card.ability.extra.rate
+        return true
+      end
+    }))
+  end,
+  unredeem = function(self, card)
+    G.E_MANAGER:add_event(Event({
+      func = function()
+        G.GAME.poke_item_rate = G.GAME.poke_item_rate / card.ability.extra.rate
+        return true
+      end
+    }))
+  end,
+  designer = "Maelmc",
+  artist = {name = {"Currently a placeholder!", "Want your art here?", "Join the Discord!"}},
+}
 
-return {name = "Vouchers",
-        list = {energysearch, energyresearch, goodrod, superrod}
+local departmentstore = { -- more common Items in shop
+	key = "departmentstore",
+	atlas = "AtlasVouchersBasic",
+  order = 38,
+  set = "Voucher",
+  pos = { x = 1, y = 1 },
+  config = {extra = {rate = 4}},
+  discovered = true,
+  unlocked = true,
+  available = true,
+  cost = 10,
+  requires = {"v_maelmc_pokemart"},
+  loc_vars = function(self, info_queue, card)
+    return { vars = { card.ability.extra.rate } }
+	end,
+  redeem = function(self, card)
+    G.E_MANAGER:add_event(Event({
+      func = function()
+        G.GAME.poke_item_rate = G.GAME.poke_item_rate * card.ability.extra.rate
+        return true
+      end
+    }))
+  end,
+  unredeem = function(self, card)
+    G.E_MANAGER:add_event(Event({
+      func = function()
+        G.GAME.poke_item_rate = G.GAME.poke_item_rate / card.ability.extra.rate
+        return true
+      end
+    }))
+  end,
+  designer = "Maelmc",
+  artist = {name = {"Currently a placeholder!", "Want your art here?", "Join the Discord!"}},
+}
+
+return {
+  name = "Vouchers",
+  list = {energysearch, energyresearch, goodrod, superrod, pokemart, departmentstore}
 }
