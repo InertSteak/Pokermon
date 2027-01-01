@@ -4103,7 +4103,8 @@ return {
                 "If {C:attention}last discard{} of round",
                 "has exactly {C:attention}2{} cards with",
                 "different {C:attention}ranks{}, convert",
-                "the {C:attention}lower{} into the {C:attention}higher"
+                "the {C:attention}lower rank{} card into",
+                "the {C:attention}higher rank{} card"
               }
             },
             j_poke_spinda = {
