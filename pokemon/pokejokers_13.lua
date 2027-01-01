@@ -78,8 +78,125 @@ local glalie={
   attributes = {"economy"},
 }
 -- Spheal 363
+local spheal={
+  name = "spheal",
+  pos = {x = 0, y = 0},
+  config = {extra = {chips = 0,chip_mod = 5,}, evo_rqmt = 50},
+  loc_vars = function(self, info_queue, center)
+    return {vars = {center.ability.extra.chips, center.ability.extra.chip_mod, self.config.evo_rqmt}}
+  end,
+  rarity = 2,
+  cost = 6,
+  gen = 3,
+  stage = "Basic",
+  ptype = "Water",
+  atlas = "Pokedex3",
+  perishable_compat = false,
+  blueprint_compat = true,
+  eternal_compat = true,
+  calculate = function(self, card, context)
+    if context.joker_main then
+      return {
+        chips = card.ability.extra.chips
+      }
+    end
+    if context.reroll_shop and not context.blueprint then
+      SMODS.scale_card(card, {
+        ref_value = 'chips',
+        scalar_value = 'chip_mod',
+        message_colour = G.C.CHIPS,
+      })
+    end
+    
+    if context.before and G.GAME.current_round.hands_left == 0 then
+      SMODS.scale_card(card, {
+        ref_value = 'chips',
+        scalar_value = 'chip_mod',
+        message_colour = G.C.CHIPS,
+      })
+    end
+    
+    return pokermon.scaling_evo(self, card, context, "j_poke_sealeo", card.ability.extra.chips, self.config.evo_rqmt)
+  end,
+}
 -- Sealeo 364
+local sealeo={
+  name = "sealeo",
+  pos = {x = 0, y = 0},
+  config = {extra = {chips = 0,chip_mod = 10,}, evo_rqmt = 160},
+  loc_vars = function(self, info_queue, center)
+    return {vars = {center.ability.extra.chips, center.ability.extra.chip_mod, self.config.evo_rqmt}}
+  end,
+  rarity = "poke_safari",
+  cost = 8,
+  gen = 3,
+  stage = "One",
+  ptype = "Water",
+  atlas = "Pokedex3",
+  perishable_compat = false,
+  blueprint_compat = true,
+  eternal_compat = true,
+  calculate = function(self, card, context)
+    if context.joker_main then
+      return {
+        chips = card.ability.extra.chips
+      }
+    end
+    if context.reroll_shop and not context.blueprint then
+      SMODS.scale_card(card, {
+        ref_value = 'chips',
+        scalar_value = 'chip_mod',
+        message_colour = G.C.CHIPS,
+      })
+    end
+    
+    if context.before and G.GAME.current_round.hands_left == 0 then
+      SMODS.scale_card(card, {
+        ref_value = 'chips',
+        scalar_value = 'chip_mod',
+        message_colour = G.C.CHIPS,
+      })
+    end
+    
+    return pokermon.scaling_evo(self, card, context, "j_poke_walrein", card.ability.extra.chips, self.config.evo_rqmt)
+  end,
+}
 -- Walrein 365
+local walrein={
+  name = "walrein",
+  pos = {x = 0, y = 0},
+  config = {extra = {chips = 160}},
+  loc_vars = function(self, info_queue, center)
+    return {vars = {center.ability.extra.chips}}
+  end,
+  rarity = "poke_safari",
+  cost = 10,
+  gen = 3,
+  stage = "Two",
+  ptype = "Water",
+  atlas = "Pokedex3",
+  perishable_compat = false,
+  blueprint_compat = true,
+  eternal_compat = true,
+  calculate = function(self, card, context)
+    if context.joker_main then
+      return {
+        chips = card.ability.extra.chips
+      }
+    end
+    
+    if context.before and G.GAME.current_round.hands_left == 0 then
+      G.E_MANAGER:add_event(Event({
+        func = (function()
+            add_tag(Tag('tag_d_six'))
+            play_sound('generic1', 0.9 + math.random()*0.1, 0.8)
+            play_sound('holo1', 1.2 + math.random()*0.1, 0.4)
+            return true
+        end)
+      }))
+    end
+  end,
+}
 -- Clamperl 366
 local clamperl={
   name = "clamperl",
@@ -1149,6 +1266,6 @@ local deoxys={
 -- Torterra 389
 -- Chimchar 390
 return {name = "Pokemon Jokers 361-390", 
-        list = {snorunt, glalie, clamperl, huntail, gorebyss, relicanth, luvdisc, bagon, shelgon, salamence, beldum, metang, metagross, 
+        list = {snorunt, glalie, spheal, sealeo, walrein, clamperl, huntail, gorebyss, relicanth, luvdisc, bagon, shelgon, salamence, beldum, metang, metagross, 
                 jirachi, jirachi_banker, jirachi_booster, jirachi_power, jirachi_invis, jirachi_fixer, deoxys},
 }

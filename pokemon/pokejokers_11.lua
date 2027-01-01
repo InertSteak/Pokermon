@@ -1173,7 +1173,93 @@ local torkoal={
   attributes = {"retrigger", "enhancements", "discard"},
 }
 -- Spoink 325
+local spoink={
+  name = "spoink",
+  pos = {x = 0, y = 0},
+  config = {extra = {mult = 10,rounds = 5,}},
+  loc_vars = function(self, info_queue, center)
+    return {vars = {center.ability.extra.mult, center.ability.extra.rounds, }}
+  end,
+  rarity = 2,
+  cost = 6,
+  gen = 3,
+  stage = "Basic",
+  ptype = "Psychic",
+  atlas = "Pokedex3",
+  perishable_compat = true,
+  blueprint_compat = true,
+  eternal_compat = false,
+  calculate = function(self, card, context)
+    if context.joker_main then
+      return {
+        mult = card.ability.extra.mult
+      }
+    end
+    if context.pre_discard and not context.hook and not context.blueprint then
+      SMODS.destroy_cards(card, nil, true)
+      
+      return {
+        message = localize("poke_hop_ex"),
+      }
+    end
+    return pokermon.level_evo(self, card, context, "j_poke_grumpig")
+  end,
+}
 -- Grumpig 326
+local grumpig={
+  name = "grumpig",
+  pos = {x = 0, y = 0},
+  config = {extra = {mult = 15,}},
+  loc_vars = function(self, info_queue, center)
+    return {vars = {center.ability.extra.mult, center.ability.extra.rounds, }}
+  end,
+  rarity = "poke_safari",
+  cost = 8,
+  gen = 3,
+  stage = "One",
+  ptype = "Psychic",
+  atlas = "Pokedex3",
+  perishable_compat = true,
+  blueprint_compat = true,
+  eternal_compat = false,
+  calculate = function(self, card, context)
+    if context.joker_main then
+      return {
+        mult = card.ability.extra.mult
+      }
+    end
+    if context.pre_discard and #context.full_hand == 2 and G.GAME.current_round.discards_left == 1 and not context.hook and not context.blueprint then
+      if not (SMODS.has_no_rank(context.full_hand[1]) or SMODS.has_no_rank(context.full_hand[1])) then
+        if context.full_hand[1].base.id ~= context.full_hand[2].base.id then
+          local higher_card = nil
+          local lower_card = nil
+          if context.full_hand[1].base.id > context.full_hand[2].base.id then
+            higher_card = context.full_hand[1]
+            lower_card = context.full_hand[2]
+          else
+            higher_card = context.full_hand[2]
+            lower_card = context.full_hand[1]
+          end
+          pokermon.juice_flip(card)
+          G.E_MANAGER:add_event(Event({
+              trigger = 'after',
+              delay = 0.1,
+              func = function()
+                  SMODS.copy_card(higher_card, {new_card = lower_card})
+                  return true
+              end
+          }))
+          
+          pokermon.juice_flip(card, true)
+          
+          return {
+            message = localize("poke_bounce_ex"),
+          }
+        end
+      end
+    end
+  end,
+}
 -- Spinda 327
 local spinda={
   name = "spinda",
@@ -1405,5 +1491,5 @@ return {
   name = "Pokemon Jokers 301-330",
 
   list = {delcatty, sableye, mawile, aron, lairon, aggron, meditite, medicham, electrike, manectric, plusle, minun, volbeat, illumise, roselia, gulpin, swalot, carvanha, sharpedo, 
-          wailmer, wailord, numel, camerupt, mega_camerupt, torkoal, spinda, trapinch, vibrava, flygon},
+          wailmer, wailord, numel, camerupt, mega_camerupt, torkoal, spoink, grumpig, spinda, trapinch, vibrava, flygon},
 }

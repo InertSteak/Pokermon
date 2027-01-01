@@ -4087,6 +4087,25 @@ return {
                 "remaining {C:attention}discard",
               }
             },
+            j_poke_spoink = {
+              name = "Spoink",
+              text = {
+                "{C:mult}+#1#{} Mult",
+                "{S:1.1,C:red,E:2}self destructs{} when",
+                "you use a discard",
+                "{C:inactive,s:0.8}(Evolves after {C:attention,s:0.8}#2#{C:inactive,s:0.8} rounds)",
+              }
+            },
+            j_poke_grumpig = {
+              name = "Grumpig",
+              text = {
+                "{C:mult}+#1#{} Mult",
+                "If {C:attention}last discard{} of round",
+                "has exactly {C:attention}2{} cards with",
+                "different {C:attention}ranks{}, convert",
+                "the {C:attention}lower{} into the {C:attention}higher"
+              }
+            },
             j_poke_spinda = {
               name = "Spinda",
               text = {
@@ -4432,6 +4451,33 @@ return {
                   "{br:2}ERROR - CONTACT STEAK",
                   "At end of round,",
                   "sets money to {C:money}$0"
+                }
+            },
+            j_poke_spheal = {
+                name = "Spheal",
+                text = {
+                  "Gains {C:chips}+#2#{} Chips when you",
+                  "{C:attention}reroll{} or play the {C:attention}final",
+                  "{C:attention}hand{} of round",
+                  "{C:inactive,s:0.8}(Evolves at {C:chips,s:0.8}+#1#{C:inactive,s:0.8} / +#3# Chips)",
+                }
+            },
+            j_poke_sealeo = {
+                name = "Sealeo",
+                text = {
+                  "Gains {C:chips}+#2#{} Chips when you",
+                  "{C:attention}reroll{} or play the {C:attention}final",
+                  "{C:attention}hand{} of round",
+                  "{C:inactive,s:0.8}(Evolves at {C:chips,s:0.8}+#1#{C:inactive,s:0.8} / +#3# Chips)",
+                }
+            },
+            j_poke_walrein = {
+                name = "Walrein",
+                text = {
+                  "{C:chips}+#1#{} Chips",
+                  "Create a {C:attention}D6 Tag{} when",
+                  "you play the {C:attention}final",
+                  "{C:attention}hand{} of round"
                 }
             },
             j_poke_clamperl = {
@@ -8191,6 +8237,7 @@ return {
             poke_wish_ex = "Wish!",
             poke_crush_claw_ex = "Crush Claw!",
             poke_fissure_ex = "Fissure!",
+            poke_bounce_ex = "Bounce!",
             
             poke_attack_forme = "Attack",
             poke_defense_forme = "Defense",
